@@ -1,0 +1,1690 @@
+```html
+<!DOCTYPE html>
+<html lang="kk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Саясаттану — Тест Платформасы (50 сұрақтық блоктар)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+            accent: {
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth custom scrollbars & transitions */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 0.24s ease-out forwards;
+    }
+
+    .glass-panel {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+  <!-- Top Ambient Gradient Bar -->
+  <div class="fixed inset-x-0 top-0 h-72 pointer-events-none bg-gradient-to-b from-indigo-500/12 via-teal-500/5 to-transparent dark:from-indigo-500/15 dark:via-teal-500/5 -z-10"></div>
+
+  <!-- Toast / Message Banner (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Main App Shell -->
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <!-- Header -->
+    <header class="glass-panel rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 shadow-sm p-4 sm:p-5 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 via-indigo-500 to-teal-500 dark:from-indigo-400 dark:via-sky-400 dark:to-teal-300 bg-clip-text text-transparent">
+                Саясаттану — Тест Платформасы
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
+                Жусупова Р.К. • 2026–2027
+              </span>
+            </div>
+            <p id="header-subtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+              44 беттік құжаттағы барлық сұрақтар • 50 сұрақтық блоктарға бөлінген
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Utility Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Mode Switcher -->
+          <div class="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70">
+            <button id="mode-practice-btn" onclick="setMode('practice')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              Жаттығу
+            </button>
+            <button id="mode-exam-btn" onclick="setMode('exam')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              Емтихан
+            </button>
+          </div>
+
+          <!-- Shuffle Options Toggle -->
+          <button id="shuffle-btn" onclick="toggleShuffleOptions()" title="Жауап нұсқаларын араластыру" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 transition flex items-center gap-1.5">
+            <span>🔀</span>
+            <span class="hidden sm:inline">Араластыру</span>
+          </button>
+
+          <!-- Sound Toggle -->
+          <button id="sound-btn" onclick="toggleSound()" title="Дыбысты қосу/өшіру" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 transition text-sm">
+            🔊
+          </button>
+
+          <!-- Theme Toggle -->
+          <button id="theme-btn" onclick="toggleTheme()" title="Күндізгі / Түнгі режим" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 transition text-sm">
+            🌙
+          </button>
+
+          <!-- Export / Reset Dropdown-like Compact Actions -->
+          <button onclick="exportReport('json')" title="Нәтижені JSON түрінде жүктеу" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 transition">
+            JSON
+          </button>
+          <button onclick="exportReport('txt')" title="Нәтижені TXT есеп ретінде жүктеу" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 transition">
+            TXT
+          </button>
+          <button onclick="confirmResetProgress()" title="Прогресті тазарту" class="px-3 py-2 rounded-xl text-xs font-semibold border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">
+            Тазарту
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress & Stats Strip -->
+      <div class="mt-4 pt-4 border-t border-slate-200/70 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs sm:text-sm">
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5 border border-slate-200/60 dark:border-slate-700/50">
+          <div class="text-slate-500 dark:text-slate-400 text-xs">Барлық сұрақ</div>
+          <div id="stat-total" class="text-base sm:text-lg font-bold text-indigo-600 dark:text-indigo-400">0</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5 border border-slate-200/60 dark:border-slate-700/50">
+          <div class="text-slate-500 dark:text-slate-400 text-xs">Белгіленгені</div>
+          <div id="stat-answered" class="text-base sm:text-lg font-bold text-sky-600 dark:text-sky-400">0</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5 border border-slate-200/60 dark:border-slate-700/50">
+          <div class="text-slate-500 dark:text-slate-400 text-xs">Таңдаулылар ★</div>
+          <div id="stat-bookmarks" class="text-base sm:text-lg font-bold text-amber-500">0</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5 border border-slate-200/60 dark:border-slate-700/50">
+          <div class="text-slate-500 dark:text-slate-400 text-xs">Дұрыс жауап</div>
+          <div id="stat-correct" class="text-base sm:text-lg font-bold text-emerald-600 dark:text-emerald-400">0</div>
+        </div>
+        <div id="timer-box" class="col-span-2 sm:col-span-1 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5 border border-slate-200/60 dark:border-slate-700/50 flex items-center justify-between sm:block">
+          <div class="text-slate-500 dark:text-slate-400 text-xs">Таймер (Емтихан)</div>
+          <div id="timer-display" class="text-base sm:text-lg font-mono font-bold text-teal-600 dark:text-teal-400">60:00</div>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="mt-3">
+        <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+          <span>Жалпы орындалу барысы</span>
+          <span id="overall-progress-text">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div id="overall-progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 50-Question Block Selector -->
+    <section class="glass-panel rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 shadow-sm p-4 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold flex items-center gap-2">
+            <span>📦 50 сұрақтық блоктар</span>
+            <span id="block-breakdown-badge" class="text-xs font-medium px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300"></span>
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Әр блокты жеке тапсырыңыз немесе барлық сұрақтарды қатар ашыңыз
+          </p>
+        </div>
+
+        <!-- Quick Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button id="filter-all" onclick="setFilter('all')" class="filter-pill px-3 py-1.5 rounded-full font-semibold transition">Барлығы</button>
+          <button id="filter-unanswered" onclick="setFilter('unanswered')" class="filter-pill px-3 py-1.5 rounded-full font-semibold transition">Жауап берілмеген</button>
+          <button id="filter-bookmarked" onclick="setFilter('bookmarked')" class="filter-pill px-3 py-1.5 rounded-full font-semibold transition">★ Таңдаулы</button>
+          <button id="filter-incorrect" onclick="setFilter('incorrect')" class="filter-pill px-3 py-1.5 rounded-full font-semibold transition">✕ Қателер</button>
+        </div>
+      </div>
+
+      <!-- Block Buttons Grid -->
+      <div id="block-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2"></div>
+    </section>
+
+    <!-- Search & Jump Bar -->
+    <section class="glass-panel rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 shadow-sm p-3.5 sm:p-4 mb-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div class="relative flex-1">
+        <input
+          id="search-input"
+          type="text"
+          oninput="handleSearchInput(this.value)"
+          placeholder="Сұрақ немесе нұсқа мәтіні бойынша іздеу (мыс.: Платон, демократия, 1995, Макиавелли)..."
+          class="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-1.5 py-0.5 text-xs font-bold">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5">
+          <label for="jump-input" class="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">№ Сұраққа өту:</label>
+          <input
+            id="jump-input"
+            type="number"
+            min="1"
+            onkeydown="if(event.key==='Enter') jumpToQuestion()"
+            placeholder="1"
+            class="w-16 bg-transparent text-sm font-semibold text-center focus:outline-none"
+          />
+          <button onclick="jumpToQuestion()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+            Өту
+          </button>
+        </div>
+
+        <button id="edit-key-toggle-btn" onclick="toggleKeyEditor()" class="px-3 py-2 rounded-xl text-xs font-semibold border border-amber-300/70 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">
+          🔑 Жауап кілтін белгілеу
+        </button>
+      </div>
+    </section>
+
+    <!-- Key Editor Helper Banner -->
+    <div id="key-editor-banner" class="hidden rounded-2xl border border-amber-300/80 dark:border-amber-700/70 bg-amber-50/95 dark:bg-amber-950/50 p-4 mb-5 text-xs sm:text-sm text-amber-950 dark:text-amber-100">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="font-bold">🔑 Жауап кілтін реттеу режимі қосулы:</span>
+          Түпнұсқа құжатта кілт бағаны көрсетілмегендіктен, әр сұрақтың дұрыс нұсқасын өзіңіз белгілей немесе түзете аласыз (таңдаулы кілттер браузерде сақталады).
+        </div>
+        <button onclick="toggleKeyEditor()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shrink-0 self-start sm:self-center">
+          Дайын
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace: Question Card + Navigator Sidebar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left / Center: Active Question Card (8 cols) -->
+      <main class="lg:col-span-8 space-y-4">
+        <div id="question-card" class="animate-card glass-panel rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 shadow-md p-5 sm:p-7">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Bottom Navigation & Action Bar -->
+        <div class="glass-panel rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 shadow-sm p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5">
+            <span>← Алдыңғы</span>
+          </button>
+
+          <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+            <span id="current-pos-label">0 / 0</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="finish-exam-btn" onclick="openResultsModal()" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-700 hover:to-teal-600 text-white shadow-md shadow-emerald-500/20 transition">
+              Тестті аяқтау ✓
+            </button>
+            <button id="next-btn" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5">
+              <span>Келесі →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcuts Legend -->
+        <div class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2 px-1">
+          <div>
+            Пернелер: <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">5</kbd> нұсқа таңдау •
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">→</kbd> ауысу •
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">B</kbd> таңдаулыға қосу
+          </div>
+          <div id="page-origin-tag" class="font-medium text-indigo-600 dark:text-indigo-400"></div>
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Question Navigator Grid & Block Summary (4 cols) -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="glass-panel rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold">Сұрақтар навигаторы</h3>
+            <span id="navigator-count-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"></span>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600 dark:text-slate-400 mb-3">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Ағымдағы</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500/80 inline-block"></span> Дұрыс / Белгіленген</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500/80 inline-block"></span> Қате жауап</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-amber-400 inline-block"></span> Таңдаулы ★</div>
+          </div>
+
+          <!-- Grid of Numbers -->
+          <div id="navigator-grid" class="grid grid-cols-7 sm:grid-cols-10 lg:grid-cols-7 gap-1.5 max-h-80 overflow-y-auto pr-1"></div>
+
+          <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+            <button onclick="openResultsModal()" class="w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white transition">
+              📊 Нәтижені көру / Қорытынды
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Results & Summary Modal -->
+  <div id="results-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold">Тест қорытындысы және статистика</h2>
+          <p id="modal-scope-label" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+        </div>
+        <button onclick="closeResultsModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 font-bold">✕</button>
+      </div>
+
+      <div id="results-modal-body" class="p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button onclick="exportReport('json')" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            JSON жүктеу
+          </button>
+          <button onclick="exportReport('txt')" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            TXT есеп жүктеу
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="reviewIncorrectInCurrentScope()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition">
+            Қателерді қайталау
+          </button>
+          <button onclick="closeResultsModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+            Жабу
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Complete question bank extracted from all 44 pages of:
+     * "Саясаттану Жусупова Р.К. 2026-2027_ 1 сем очное заочное каз.doc"
+     * Each entry preserves the exact Kazakh question and all <variant> options in document order,
+     * along with its source page number and default political science answer index (0-based)
+     * which users can also customize directly in the app.
+     */
+    const QUESTIONS_DATA = [
+      // Page 1
+      { p: 1, q: "Қай ғасырда саясаттану пән ретінде қалыптасты?", v: ["XIX ғасырдың екінші жартысында", "XX ғасырдың бірінші жартысында", "XIV ғасырдың бас кезінде", "XVIII ғасырда", "XV ғасырдың аяғында"], ans: 0 },
+      { p: 1, q: "Саяси жүйенің өткендегісін зерттейтін не?", v: ["саяси тарих", "саяси философия", "саяси ой", "саяси психология", "саяси әлеуметтану"], ans: 0 },
+      { p: 1, q: "Сократтың дана ізбасарларының бірін ата:", v: ["Платон", "Демокрит", "Аристотель", "Цицерон", "Конфуций"], ans: 0 },
+      { p: 1, q: "Саясатты қазіргідей түсінуге үлес қосқан XVI ғасырда өмір сүрген саяси ойшылды ата:", v: ["Никколо Макиавелли", "Шарль Луи Монтескье", "Дж.Локк", "Томас Джефферсон", "Жан Жак Руссо"], ans: 0 },
+      { p: 1, q: "Қай жылы АҚШ-тың Колумбия колледжінде профессор Фрэнсис Либер «Тарих және саяси ғылым» деген кафедраны ашты?", v: ["1857 жылы", "1865 жылы", "1901 жылы", "1890 жылы", "1765 жылы"], ans: 0 },
+      { p: 1, q: "Әртүрлі елдердегі саяси құбылыстарды салыстырып, олардың жалпы жақтарын және жеке ерекшеліктерін ажыратуға мүмкіндік беретін әдісті ата?", v: ["салыстырмалы", "Социологиялық", "Тарихи", "бихевиористік", "нормативтік"], ans: 0 },
+      { p: 1, q: "Капитализм уақытында саясаттану теорияларын негіздеген ғалымдарды ата:", v: ["Томас Джефферсон, Томас Пейн", "Платон, Аристотель", "Конфуций", "Фома Аквинский", "Н.Макиавелли, А.Августин"], ans: 0 },
+
+      // Page 2
+      { p: 2, q: "Қандай саяси ойшыл саясатты құдайшылдық (теологиялық) түсіндіруден арылтып, саяси ойды қоғамдағы табиғи өмірден туған мәселелерді шешуге бейімдеді?", v: ["Макиавелли", "Платон", "Аристотель", "Джефферсон", "Конфуций"], ans: 0 },
+      { p: 2, q: "Байлықтың билігін Платон қалай атады?", v: ["Плутократия", "Демократия", "Теократия", "Олигархия", "Охлократия"], ans: 0 },
+      { p: 2, q: "Орта ғасырдағы шығыс ойшылдарын ата:", v: ["Әлішер Науаи, Ибн Сина, Омар Хайям", "Сократ, Платон", "Лукреций, Цицерон", "Лао-Цзы , Сиддхартха", "Демокрит, Конфуций"], ans: 0 },
+      { p: 2, q: "Саясаттанудың әкесі деп қандай ұлы ойшыл, философты атайды?", v: ["Аристотель", "Каутилья", "Сократ", "Платон", "Конфуций"], ans: 0 },
+      { p: 2, q: "Орта ғасырда христиан дініне көп еңбек сіңірген саяси ойшылды ата?", v: ["Августин", "Демокрит", "Платон", "Сократ", "Аристотель"], ans: 0 },
+      { p: 2, q: "“Патша”, “Тит Ливийдің бірінші он күндігі жөнінде ойлар”, “Флоренцияның тарихы” шығармаларының авторы?", v: ["Никколо Макиавелли", "Аврелий Августин", "Томас Джефферсон", "Фома Аквинский", "Имануэль Кант"], ans: 0 },
+
+      // Page 3
+      { p: 3, q: "Америка халқының демократия жолында азаттық күресі кімнің атымен байланысты?", v: ["Томас Джефферсон", "Аврелий Августин", "Фома Аквинский", "Никколо Макиавелли", "Имануэль Кант"], ans: 0 },
+      { p: 3, q: "Кезінде “екінші Аристотель” деп кімді атаған?", v: ["Әбу Насыр әл-Фараби", "Жүсіп Баласағұни", "Қожа Ахмет Йассауи", "Шоқан Уәлиханов", "Ыбырай Алтынсарин"], ans: 0 },
+      { p: 3, q: "Сыртқы жаудан қорған боларлық қолайлы жер – “Жерұйықты” іздеген, халқының болашағын ойлаған ақын, жырау кім?", v: ["Асанқайғы Сәбитұлы", "Абай Құнанбаев", "Ыбырай Алтынсарин", "Шоқан Уәлиханов", "Міржақып Дулатов"], ans: 0 },
+      { p: 3, q: "“Мақсат әдіс, тәсілді ақтайды” деген қағида кейін қандай атпен тарап кетті?", v: ["“Макиавелизм”", "Аристократия", "“Конфуцианство”", "Олигархия", "Охлократия"], ans: 0 },
+      { p: 3, q: "”Құдатғу білік”(“Бақытқа жеткізуші білік”) дастанының авторы?", v: ["Жүсіп Баласағұни", "Шоқан Уәлиханов", "Қожа Ахмет Йассауи", "Әбу Насыр әл-Фараби", "Ибн Халдун"], ans: 0 },
+      { p: 3, q: "Италия философы, доминикан монахы Томмазо Кампанелланың (1568-1639жж) саяси идеялары баяндалған кітабын ата:", v: ["\"Күн қаласы\"", "“Өмірлік бейбітшілікке”", "“Тәуелсіздік Декларациясы”", "“Құдатғу білік”", "“Афиналық полития”"], ans: 0 },
+
+      // Page 4
+      { p: 4, q: "“Диуана Хикмет” (“Даналық кітабы”) шығармасының авторы?", v: ["Қожа Ахмет Йассауи", "Шоқан Уәлиханов", "Әбу Насыр әл-Фараби", "Жүсіп Баласағұни", "Міржақып Дулатов"], ans: 0 },
+      { p: 4, q: "Саясаттану ғылымының халықаралық мәртебе алып, толық қалыптасуына қандай ұйым үлес қосты?", v: ["ЮНЕСКО", "НАТО", "БҰҰ", "ОПЕК", "ЕЫҰ"], ans: 0 },
+      { p: 4, q: "Платон адамдарды үлкен үш топқа бөлген, соларды ата:", v: ["әкімдер, қорғаушылар, өндірушілер", "патша, әскер, құлдар", "байлар, орта тап, кедейлер", "басқарушылар, құлдар, балалар", "монарх, уәзір, құлдар"], ans: 0 },
+      { p: 4, q: "Жеке адамдар мен топтардың іс -әрекетін, белгілі бір саяси жағдайларда адамдардың өздерін өздері қалай ұстауын талдауға негізделетін әдісті ата:", v: ["бихевиористік", "аксеологиялық", "реттеушілік", "гносеологиялық", "басқару"], ans: 0 },
+      { p: 4, q: "“Софист”, “Парменид”. “Заңдар”, “Мемлекет” еңбектері қай ойшылдың еңбектері:", v: ["Платон", "Аристотель", "Демокрит", "Сократ", "Цицерон"], ans: 0 },
+      { p: 4, q: "Аристотель мемлекеттің бұрыс түріне қандай түрлерін жатқызды?", v: ["тирания, олигархия, демократия", "олигархия, охлократия, тирания", "олигархия, охлократия, аристократиялық", "тимократиялық, аристократиялық, тирания", "аристократиялық, тирания"], ans: 0 },
+
+      // Page 5
+      { p: 5, q: "Қандай саяси ойшыл мемлекеттік құрылым түрі оны басқарушының “мінезі мен еркіне” байланысты болады деп түсіндірді?", v: ["Цицерон", "Аристотель", "Платон", "Демокрит", "Макиавелли"], ans: 0 },
+      { p: 5, q: "Шығыстың қай ойшылы адамдардың басқа жан-жануарлардан ерекшелігі - ол билік үшін күреседі деген?", v: ["Ибн Халдун", "Низами", "Аль-Фараби", "М.Қашғари", "Ж.Баласағұн"], ans: 0 },
+      { p: 5, q: "Билікті белгілі бір құралдарды, амалдарды пайдалану, қолдану мүмкіндігі деп білетін анықтама түрі?", v: ["инструменталистік", "конфликтілік", "бихевиористік", "телеологиялық", "басқару"], ans: 0 },
+      { p: 5, q: "Мемлекеттік билік нешеге бөлінеді?", v: ["3", "5", "8", "7", "2"], ans: 0 },
+      { p: 5, q: "Заң шығарушы орган жұмысына конституция атынан қандай ерекше орган бақылау жасайды?", v: ["Конституциялық Сот", "Президент;", "Үкімет;", "Премьер министр", "Парламент"], ans: 0 },
+      { p: 5, q: "Атқарушы билікке қандай басқару органдары жатады?", v: ["Үкімет", "Конституциялық Сот", "Парламент", "Президент", "Мәжіліс"], ans: 0 },
+
+      // Page 6
+      { p: 6, q: "Төртінші билік деп нені айтады?", v: ["Бұқаралық ақпарат құралдары", "Бақылау", "Әскери билік", "Сайлаушылар билігі", "Саяси билік"], ans: 0 },
+      { p: 6, q: "М.Вебер билік басына келудегі легитимдіктің неше үлгісін көрсетті?", v: ["3", "6", "5", "4", "7"], ans: 0 },
+      { p: 6, q: "Республикалық басқару түрі нешеге бөлінеді?", v: ["3", "6", "5", "4", "7"], ans: 0 },
+      { p: 6, q: "Мемлекеттің жоғарғы өкімет билігі жеке –дара, бір билеушінің қолында болып, ол әкеден балаға мұра ретінде қалатын түрін ата:", v: ["монархия", "президенттік", "республикалық", "парламенттік", "аристократия"], ans: 0 },
+      { p: 6, q: "Билікті заң шығарушы, атқарушы және сот билігі деп жіктейтін теорияның авторы?", v: ["Д.Локк пен Ш.Л.Монтескье", "Т.Пейн мен Т Джефферсон", "Т.Гоббс пен Макиавелли", "К.Маркс пен Ф.Энгельс", "Ленин"], ans: 0 },
+      { p: 6, q: "Қарама-қарсы күштердің, партиялардың, көз -қарастардың, мақсат - мүдделердің бір-біріне қайшы келуі?", v: ["Конфликт", "Коррупция", "Фашизм", "Монархия", "Оккупация"], ans: 0 },
+      { p: 6, q: "“Харизма” деген сөз қандай мағына береді?", v: ["Жеке басқа табыну", "Топқа табыну", "Әйелге табыну", "Дәстүрге табыну", "Әскерге табыну"], ans: 0 },
+
+      // Page 7
+      { p: 7, q: "Демократияның классикалық теориясының өзіндік ерекшеліктері бар, адамдар тең бәрі де саяси шешімдерді қабылдауға қатысуы керек деген тезиске байланысты, Ж.Ж.Руссо бұл мәселені қай еңбегінде жан –жақты қарастырылған?", v: ["“Қоғамдық келісім”", "“Қоғамның саяси жүйесі”", "“Демократия”", "“Демократия алғышарттары”", "“Демократия нысандары”"], ans: 0 },
+      { p: 7, q: "Мемлекет қандай қоғамда дүниеге келді?", v: ["құл иеленушілік", "алғашқы қауымдық", "феодалдық", "буржуазиялық", "социалистік"], ans: 0 },
+      { p: 7, q: "Теологиялық теорияның негізін салушылар:", v: ["Ф.Аквинский мен А.Августин", "Ж.Ж.Руссо мен Гегель", "Макиавелли мен Ш.Монтескье", "Платон мен Аристотель", "М.Вебер мен Токвиль"], ans: 0 },
+      { p: 7, q: "Мемлекет дегеніміз не?", v: ["белгілі бір аумақ шеңберінде адамдардың әлеуметтік топтар, таптар мен бірлестіктердің қатынастары мен қызметтерін ұйымдастыратын, қоғамның саяси жүйесінің негізгі элементі", "Қоғамды басқарудың әдіс-тәсілдер жиынтығы", "Саяси қызметте бағдар етіп ұстайтын көзқарастар", "Ортақ мүдде негізінде құралған адамдардың ерікті одағы", "халық билігін білдіретін жаңа орган"], ans: 0 },
+      { p: 7, q: "Мемлекеттің ішкі функцияларына нелер жатады?", v: ["барлық жауап дұрыс", "әлеуметтік өмірді ұйымдастырады", "Заңдылықты қамтамасыз етеді", "мәдени-тәрбиелік салада қамқорлық жасайды", "экономикалық саладағы мәселелерді шешеді"], ans: 0 },
+      { p: 7, q: "Қазақстан Республикасының қандай азаматтары сайлауға қатыса алады?", v: ["Қазақстан Республикасының 18 жасқа толған кез келген азамат", "Қазақстандағы ЖОО оқитын кез келген азамат", "Тек лауазымды және мүліктік жағдайы бар азаматтар", "Қазақстан Республикасының мемлекеттік органдарында қызмет ететін азаматтар ғана", "Қазақстан Республикасында соңғы 3 жыл тұратын кез келген азамат"], ans: 0 },
+
+      // Page 8
+      { p: 8, q: "Жеке тұлғаның емін – еркін дамуын қамтамасыз ететін қоғамның күйін ата:", v: ["Азаматтық қоғам", "Құқықтық мемлекет", "Әлеуметтік қоғам", "Саяси қоғам", "Құлиеленушілік"], ans: 0 },
+      { p: 8, q: "Белсенді іс -әрекет жасаушы, сана мен жігері бар жеке адам немесе әлеуметтік топты қалай атайды?", v: ["Субъект", "Объект", "Тұлға", "Саяси тұлға", "Индивид"], ans: 0 },
+      { p: 8, q: "1861 жылы бірінші көпшілік партия болып құрылған партияны ата:", v: ["Англияның либералдық партиясы", "АҚШ-ғы республикалық партиясы", "АҚШ-ң демократиялық партиясы", "Үндістанның ұлттық конгресс партиясы", "Швецияның социал-демократиялық партиясы"], ans: 0 },
+      { p: 8, q: "Мемлекеттік мекемелерді қалыптастыруға мүмкіндігі бар, елдің ішкі және сыртқы саясатына ықпал ете алатын саяси партиялар жиынтығын қалай атайды?", v: ["Партиялық жүйе", "Бір партиялық жүйе", "Екіпартиялық жүйе", "Көппартиялық жүйе", "дұрыс жауабы жоқ"], ans: 0 },
+      { p: 8, q: "Д.Истон идеяларын жалғастырған әлеуметтанушыны ата:", v: ["Г.Алмонд", "Ж.Блондель", "У.Ростоу", "П.Шарон", "Ф.Борталанфи"], ans: 0 },
+      { p: 8, q: "Саяси институттардың ең негізгісін ата:", v: ["Мемлекет", "Бірлестіктер", "Кәсіподақтар", "Саяси партиялар", "Ұйымдар"], ans: 0 },
+
+      // Page 9
+      { p: 9, q: "Мемлекеттік биліктің демократиялық түрі алғаш рет қай елдерде пайда болды?", v: ["Ежелгі Грецияда мен Римде", "Ежелгі Вавилонда", "Ежелгі Үндістанда", "Қытайда", "дұрыс жауап жоқ"], ans: 0 },
+      { p: 9, q: "Қандай көрнекті саясаттанушы саяси партиялардың дамуы 3 кезеңнен тұрады деген?", v: ["М.Вебер", "Г.Алмонд", "Дюги", "А.Боднар", "Макиавелли"], ans: 0 },
+      { p: 9, q: "Үнемі жақтап дауыс беретін сайлаушылары , белсенділері көп болатын, бірақ ресми мүшелері болмайтын партияны ата :", v: ["Бұқаралық", "Кадрлық", "Авангардтық", "Сайлаушылар", "Парламенттік"], ans: 0 },
+      { p: 9, q: "Жалпы мақсатқа жету үшін партиялардың жасаған бірлігін қалай атайды?", v: ["Коалиция", "Партия", "Ұйым", "Жүйе", "Фракция"], ans: 0 },
+      { p: 9, q: "Бірінші Бүкілқазақтық съезд Орынборда қай жылы өтті?", v: ["1917 жылы", "1916 жылы", "1915 жыл", "1918 жылы", "1919 жылы"], ans: 0 },
+      { p: 9, q: "«Алаш» теориясы сияқты 1917 жылы күзде Қазақстанда қандай партия құрылды?", v: ["«Үш жүз»", "«Қазақ»", "«Азат»", "«Желтоқсан»", "«Азамат»"], ans: 0 },
+
+      // Page 10
+      { p: 10, q: "Өздерінің конституциялық құқықтарын, парламент мінбесін, бұқаралық ақпарат құралдарын пайдаланып, белгілі бір қоғамдық пікір тудыру арқылы билеуші партияға ықпал жасауға тырысатын партиялар:", v: ["Оппозициялық", "Сайлаушылар", "Авангардтық", "Құпия партиялар", "Фашистік"], ans: 0 },
+      { p: 10, q: "Экологиялық бағыттағы ұйымдарды ата:", v: ["“ Невада Семей”, “ Арал -Азия Қазақстан”", "“ Мемориал”", "“Атамекен”", "“Азат”, “Лад”", "“Жерұйық”, “Шаңырақ”"], ans: 0 },
+      { p: 10, q: "1918 жылы 1 қаңтарда большевиктердің партия ұйымы қай қалада 70 құрылды?", v: ["Семейде", "Таразда", "Қарағандыда", "Алматыда", "Атырауда"], ans: 0 },
+      { p: 10, q: "Мемлекеттің пайда болуы және мәні жөніндегі, қоғамдық келісім теориясы өкілдерін ата:", v: ["Т.Гоббс, Г.Гроций, Ж.Ж.Руссо", "Е.Дюринг, Л.Гумплович, К.Каутский", "А.Ратцель, В.Соловьев, Б.Чичерин", "Ф.Аквинский, А.Августин", "К.Маркс, Ф.Энгельс"], ans: 0 },
+      { p: 10, q: "1995 жылы референдумда кімнің өкілеттілігі ұзартылған?", v: ["Президенттің", "Парламенттің", "Үкіметтің", "Сенат", "Мәжіліс"], ans: 0 },
+      { p: 10, q: "Петиция дегеніміз не?", v: ["Жазбаша жоғарғы үкіметке жолданатын ұжымдық түрде жазылған өтініш", "Белгілі бір мәселеге, іске ұстаған көзқарас", "Байлардың билігі, ақшаның үстемдігі", "біраз халықтың қайыршылануы", "Ерекше маңызды мәселе туралы барлық халықтың пікірін сұрау, анықтау"], ans: 0 },
+
+      // Page 11
+      { p: 11, q: "Егемендік тұжырымдамасының авторы, абсолютизм идеологы?", v: ["Ж.Боден", "Т.Гоббс", "Д.Локк", "Э.Берк", "М.Вебер"], ans: 0 },
+      { p: 11, q: "XIX ғасырдағы Қытайдың отаршылдық басқару жүйесіне талдау жасаған қазақ ойшылы?", v: ["Ш.Уалиханов", "Ы.Алтынсарин", "А.Құнанбаев", "Шортанбай", "Ш.Құдайбердиев"], ans: 0 },
+      { p: 11, q: "Либерализм идеологиясының негізін салушы?", v: ["Д.Локк", "Ж.Боден", "Г.Тард", "Г.Спенсер", "К.Маркс"], ans: 0 },
+      { p: 11, q: "Партияның әрбір сайлау округында депутаттық орынды көп дауыс алуымен иеленетін сайлау жүйесі қалай аталады?", v: ["Мажоритарлы", "Пропорционалды", "Преференциалды", "Плюралды", "Тоталитарлы"], ans: 0 },
+      { p: 11, q: "Партиялардың арасында алған дауыс пропорциясына сәйкес мандаттарды бөлетін сайлау жүйесі:", v: ["Пропорционалды", "Мажоритарлы", "Преференциалды", "Плюралды", "Тоталитарлы"], ans: 0 },
+      { p: 11, q: "Демографиялық саясат дегеніміз не?", v: ["Халықтың ұдайы өсіп-өнуіне және жасөспірімдерді әлеуметтендіру процесіне ықпал етуді қамтитын мемлекеттік шаралар жүйесі", "Мемлекеттің ішкі саясатындағы жалпы бағыт", "Халықтың санының өсуіне ықпалын тигізетін саясат", "Халықтың өлім- жітімінің азаюына әсерін тигізетін саясат", "Елдің қаржылық жүйесінің негізіндегі ақша өлшем бірлігінің құндылығын анықтайтын саясат"], ans: 0 },
+
+      // Page 12
+      { p: 12, q: "“Демографиялық жарылыс” ұғымына қарама-қарсы ұғым?", v: ["Депопуляция", "Денонсация", "Дестабилизация", "Деполитизация", "Децентрализация"], ans: 0 },
+      { p: 12, q: "Өсіп-өнуге шек қою саясатын бірінші болып жариялаған ел:", v: ["Үндістан", "Қытай", "Бразилия", "Австрия", "Корея"], ans: 0 },
+      { p: 12, q: "Қазақстандағы демографиялық саясат теориясының негізін салушы:", v: ["М.Тәтімов", "М.Асылбеков", "Б.Досмағамбетов", "Г.Демаков", "Ә.Ғалиев"], ans: 0 },
+      { p: 12, q: "Ұлттық мүдделерді есепке алуға, үйлестіруге және іске асыруға бағытталған мемлекет тарапынан жүргізілетін шаралар жүйесі:", v: ["Ұлттық саясат", "Ұлтаралық қатынас", "Ұлттық сана және сана - сезім", "Ұлттық қауіпсіздік", "Ұлттық мүдделер"], ans: 0 },
+      { p: 12, q: "Белгілі бір тарихи қалыптасқан, өз қауымдастығының бірлігін сезінетін адамдар жиынтығы:", v: ["Этнос", "Ұлыс", "Ұлт", "Географиялық қауымдастық", "Нәсілдік қауымдастық"], ans: 0 },
+      { p: 12, q: "Басқалардың пікіріне, сеніміне, тәртібіне шыдамдылық көрсету, саясатта алуан пікірлікті, оппозицияның кең мағынасында жұмыс істеуіне мүмкіндік беруді, олардың ой-пікірлеріне түсіністікпен қарау қалай аталады?", v: ["Толеранттық", "Позиция", "Иерархия", "Страта", "Ымыра"], ans: 0 },
+
+      // Page 13
+      { p: 13, q: "«100 нақты қадам» дегеніміз?", v: ["Ұлттың дамыған мемлекеттердің отыздығына кіруі жөніндегі жоспар", "Қазақстан Республикасының доктринасы", "Тілдерді қолдану мен дамытуға қатысты нормативтік құқықтық кесімдердің жиынтығы", "Қазақстан Республикасы дамуының жалпы контекстінде нышанды сипаты бар құжат", "Мемлекеттік қызметкерлерді мансаптық жоғарылату жоспары"], ans: 0 },
+      { p: 13, q: "Саяси билікті жүзеге асырудың, қоғамды басқарудың әдіс-тәсілдер жиынтығы:", v: ["Саяси тәртіп", "Саяси тұрақтылық", "Саяси плюрализм", "Саяси бюрократия", "Саяси реализм"], ans: 0 },
+      { p: 13, q: "«Толеранттық принциптері декларациясы» қай жылы қабылданды?", v: ["1995 жылы", "1992 жылы", "1993 жылы", "1996 жылы", "1998 жылы"], ans: 0 },
+      { p: 13, q: "Этнос дегеніміз:", v: ["Тілінде, мәдениетінде, мінез-құлқында ортақ ерекшеліктері бар, белгілі бір аумақта тарихи қалыптасқан, өз қауымдастығының бірлігін сезінетін адамдар жиынтығы", "Съезде, конференцияда, конгресте және т.с.с. мемелекеттің, ұйымның, ұжымның, партияның мақсатын көздейтін өкілі", "Үкімет басына заңсыз келген және өктемдік әдіс – тәсілдермен басқарушы топ", "Саясатта, экономикада, рухани өмірде өздерінің білімділігімен, іскерлігімен, асқан мамандығымен ерекше жағдайға ие болған адамдар тобы", "Халықаралық ұйымдарға, мемлекет басқару органдарына, жеке қызметкерді сайлау кезінде дауыс беруге құқығы бар адамдар тобы"], ans: 0 },
+      { p: 13, q: "«100 нақты қадам» неше институционалдық реформадан тұрады?", v: ["5", "3", "4", "2", "6"], ans: 0 },
+      { p: 13, q: "«Біртектілік пен бірлік институционалдық реформада: Әрбір Қазақстан азаматына және шетелдік туриске ел туралы көбірек білуге көмектесу мақсатында қандай интернет жобасын құру керек деген?", v: ["\"Қазақстан энциклопедиясы", "\"Қазақстан Республикасының сайты\"", "\"Қазақстан -2030\"", "\"Қазақстанның тарихы\"", "\"Қазақстан -2050\""], ans: 0 },
+
+      // Page 14
+      { p: 14, q: "Мемлекеттік қызметті сапа менеджменті қандай сериясына сәйкес халықаралық сертификаттау жоспарлануда?", v: ["ISO 9000", "ISO 5000", "ISO 7000", "ISO 8000", "ISO 6000"], ans: 0 },
+      { p: 14, q: "\"Еуразиялық трансконтиненталдық дәліз\" мультимодельдік көлік дәлізін құру жөніндегі жобаны іске қосу аясындағы бірінші бағыт:", v: ["Қазақстан аумағы арқылы Ресей Федерациясына және одан әрі Еуропаға өтеді", "Қазақстан аумағы арқылы Қорғастан Ақтау портына дейін, одан әрі Каспий теңізімен Әзербайжан, Грузия арқылы", "Қазақстан арқылы Қытайға өту", "Азиядан Еуропаға", "дұрыс жауабы жоқ"], ans: 0 },
+      { p: 14, q: "Мемлекеттік қызметке бірінші рет қабылданушылар үшін міндетті түрде сынақ мерзімі қандай формула бойынша жүргізілетін болды?", v: ["3+3", "2+3", "6+3", "4+3", "3+1"], ans: 0 },
+      { p: 14, q: "Құрылысқа рұқсат алудың үш сатысы:", v: ["\"30-20-10\"", "\"40-20-10\"", "\"50-30-10\"", "\"70-50-20\"", "\"60-40-20\""], ans: 0 },
+      { p: 14, q: "Astana Expo-2017 инфрақұрылымдары арқауында, арнаулы мәртебе бере отырып, қандай халықаралық қаржы орталығын құру жоспарланған?", v: ["Астана", "Алматы", "Қазақстан;", "Астана - Қазақстан", "Expo-2017"], ans: 0 },
+
+      // Page 15
+      { p: 15, q: "\"Эйр Астана\"халықаралық бағыттарға ыңғайластырылады және әлемнің негізгі қандай қаржы орталықтарына жаңа бағыттар ашады?", v: ["Нью-Йорк, Токио, Сингапур", "Нью-Йорк, Швейцария, Сингапур", "Нью-Йорк, Канада, Сингапур", "Токио, Сингапур", "Токио, Дели, Пхеньян"], ans: 0 },
+      { p: 15, q: "Әр түрлі ішкі және сыртқы өзгерістер жағдайында саяси жүйенің өз құрылымын сақтап, тиімді өмір сүруге мүмкіндік беретін:", v: ["Саяси тұрақтылық", "Саяси плюрализм", "Саяси тәртіп", "Саяси бюрократия", "Саяси реализм"], ans: 0 },
+      { p: 15, q: "Ұлттық жекешелікке, артықшылыққа, басқа ұлттарға сенбеушілікке және бір ұлтты екінші ұлтқа қарсы қоюға бағытталған саясат, идеология, психология:", v: ["Ұлтшылдық", "Конфликт", "Фашизм", "Коррупция", "Оккупация"], ans: 0 },
+      { p: 15, q: "Қазақстан Республикасының территориясында материалдық және рухани мәдениетінің өзіндік ерекшелігі бар қанша ұлттар мен ұлыстар тұрады?", v: ["140-тан астам", "150-ден астам", "130-дан астам", "120-дан астам", "110-нан астам"], ans: 0 },
+      { p: 15, q: "Бүкіл жер шарын қамтитын, әлемдік мәселелерді шешуге арналған ғылыми бағыт:", v: ["Глобальдылық", "Демократия", "Социум", "Геронтократия", "Геноцид"], ans: 0 },
+      { p: 15, q: "\"Нұрлы болашақ\" ұлттық жобасын әзірлеу қай реформада?", v: ["4", "2", "3", "1", "5"], ans: 0 },
+
+      // Page 16
+      { p: 16, q: "Қай уақыттан бастап мемлекеттік қызметкерлер үшін, одан әрі барлық азаматтар үшін кірісті және шығысты жалпы жариялауды кезең-кезеңмен енгізу көзделген?", v: ["2017 жылдың 1 қаңтарынан", "2018 жылдың 1 қаңтарынан", "2019 жылдың 1 қаңтарынан", "2020 жылдың 1 қаңтарынан", "2021 жылдың 1 қаңтарынан"], ans: 0 },
+      { p: 16, q: "Заңның үстемдігін қамтамасыз ету реформасында, барлық сот процестеріне қандай шараларды міндетті түрде енгізді?", v: ["Бейне мен таспаға жазу", "Сот жабық түрінде өту", "Қандай да болмасын сот процесіне \"Алқа билердің \" қатысуы", "Үш сатылы сот жүйесіне көшу", "дұрыс жауабы жоқ."], ans: 0 },
+      { p: 16, q: "Пайдалы қазбалар қоры жөнінде есеп берудің қандай халықаралық стандарттар жүйесін енгізу арқылы жер қойнауларын пайдалану сапасының мөлдірлігі мен болжамдылығын арттыруға болады деген?", v: ["CRIRSCO", "HYUDJ", "Канада", "Америка", "дұрыс жауабы жоқ"], ans: 0 },
+      { p: 16, q: "Қазақстан халқының неше пайызын өзге ұлттар құрайды?", v: ["43", "54", "35", "27", "59"], ans: 0 },
+      { p: 16, q: "Адамдардың тегіне, бір ұлттың, діннің өкілі болуына байланысты әдейі қыру немесе қудалау:", v: ["Геноцид", "Дискриминация", "Социум", "Фундаментализм", "Геронтократия"], ans: 0 },
+      { p: 16, q: "Сыртқы саясатты географиялық факторларға байланысты жүргізетін саясат:", v: ["Геосаясат", "Глобальдылық", "Волюнтаризм", "Авторитаризм"], ans: 0 },
+
+      // Page 17
+      { p: 17, q: "Мемлекеттік қызметкерлерді тұрақты түрде оқыту жүйесін заңды түрде бекіту үшін, неше жылда бір рет олардың кәсіби шеберлігін арттыру қарастырылған?", v: ["3", "6", "5", "4", "7"], ans: 0 },
+      { p: 17, q: "«100 нақты қадам» бойынша: мемлекеттік қызметтердің бірыңғай провайдеріне айналатын «азаматтар үшін үкімет» мемлекеттік корпорациясын қай елдердің үлгісі бойынша құру көзделген?", v: ["Канада және Австралия", "Америка және Англия", "Вена және Лондон", "Ресей мен Қытай", "Жапония мен Корея"], ans: 0 },
+      { p: 17, q: "Бірнеше егеменді мемлекеттік құрылымдар бір одақтық мемлекетке бірігетін мемлекеттік құрылыс формасы:", v: ["Федерация", "Конфедерация", "Монархия", "Республика", "Унитарлық мемлекет"], ans: 0 },
+      { p: 17, q: "“Азаматтық қоғам” ұғымы қай кезеңде шықты?", v: ["Антикалық дәуірде", "Орта ғасырда", "Жаңа заманда", "ренессанс дәуірінде", "қазіргі кезеңде"], ans: 0 },
+      { p: 17, q: "Көппартиялықты, билік бөлінісін, жария оппозицияның болуын, көпшіліктің басымдығы принципін мойындауды білдіретін саясат саласындағы ілім:", v: ["Плюрализм", "Пацифизм", "Этатизм", "Тоталитаризм", "Пассионарлық"], ans: 0 },
+      { p: 17, q: "Саяси режим дегеніміз:", v: ["Белгілі бір мемлекеттегі билікті жүзеге асырудың құралдары мен әдістерінің жиынтығы", "Мемлекеттің стратегиясы мен тактикасын жетілдіретін өкілеттігі бар тұлғалар немесе органдар жиынтығы"], ans: 0 },
+
+      // Page 18
+      { p: 18, q: "Тоталитаризм дегеніміз не:", v: ["қоғамдық өмірдің барлық бағыттарында бақылау жүргізетін мемлекеттік құрылым", "Билік дін басыларының немесе шіркеу басыларының қолына шоғырланған мемлекеттік құрылыс", "Билік бұқаралық аппарат құралдарының жаппай әсеріне негізделген мемлекеттік құрылыс", "белгілі бір құндылықтарға негізделген, өздерінің спецификалық мүдделерін қорғайтын, әлеуметтік топтардың бір тәртіпке келтірілген бәсекесін жүйе ретінде тұжырымдайтын мемлекеттік құрылыс", "Билік формаға келтірілген, нормативті сипаттағы заңды дәстүрлерге негізделген мемлекеттік құрылыс"], ans: 0 },
+      { p: 18, q: "Өзінің қозғалысына сипаттама беру үшін “тоталитаризм” терминін саяси лексиконға енгізуші:", v: ["Муссолини", "Наполеон", "Гитлер", "Сталин", "Мао Цзе Дун"], ans: 0 },
+      { p: 18, q: "Тоталитаризмнің түрі ретінде национал - социализм қашан, қай елде пайда болды?", v: ["1933 жылы Германияда", "1922 жылы Италияда", "1928 жылы Испанияда", "1912 жылы Қытайда", "1937 жылы Совет Одағында"], ans: 0 },
+      { p: 18, q: "Тоталитарзмнің бір түрі ретінде фашизм қашан, қай елде пайда болды?", v: ["1922 жылы Италияда", "1933 жылы Германияда", "1928 жылы Испанияда", "1912 жылы Қытайда", "1938 жылы Жапонияда"], ans: 0 },
+      { p: 18, q: "Авторитарлық режимнің әдеттегі тірегі:", v: ["Әскер", "Халық", "Парламент", "Шіркеу", "Бюрократия"], ans: 0 },
+
+      // Page 19
+      { p: 19, q: "“Халық басқаруы, халық таңдаған және халық үшін таңдалған” деген демократияның анықтамасы кімдікі?", v: ["А.Линкольн", "Т.Джефферсон", "Адамсу", "Д.Вашингтон", "Ф.Рузвельт"], ans: 0 },
+      { p: 19, q: "Мемлекет саясатын кезеңнің талабына сай келетін жаңа қозғалыс деңгейіне шығаратын саяси процестің өту тәртібі:", v: ["Даму", "Дағдарыс", "Бүлік (путч)", "Революция", "Стагнация"], ans: 0 },
+      { p: 19, q: "Саяси тұтастықтың ыдырауына әкелетін саяси процестің тәртібі:", v: ["Құлдырау", "Көтеріліс", "Коллапс", "Катарсис", "Катаклизм"], ans: 0 },
+      { p: 19, q: "Саяси қатысудың конвенциалды (келісімді) түрі:", v: ["Сайлауда дауыс беру", "Бойкот", "Аштық жариялау", "Тіркелмеген митинг", "Террор"], ans: 0 },
+      { p: 19, q: "Саяси үрдісті батыстық және батыстық емес түрлерге бөлген ғалым:", v: ["Л.Пай", "С.Верба", "Т.Адорно", "Х.Арендт", "Т.Робертсон"], ans: 0 },
+      { p: 19, q: "Саяси жетекшінің рөлі мен беделін шыңына жеткізу саяси үрдістің қай түрін сипатттайды?", v: ["Харизматикалық", "Топтық", "Рационалды", "Идеократтық", "Этатистік емес"], ans: 0 },
+
+      // Page 20
+      { p: 20, q: "Қазіргі жанжалдың қай тұжырымдамасы адамның өз табиғатында, болмысында, өзі сияқтылармен үнемі жауласып, күресуге, зорлық етуге ұмтылысы бар деп есептейді:", v: ["Жанжалдың жалпы теориясы", "Қоғамның жанжал үлгісі", "Халықаралық жанжал", "Позитивті – функционалдық шиеленіс", "Принциптік келісімдер теориясы"], ans: 0 },
+      { p: 20, q: "БҰҰ Бас Ассамблеясы адам құқының жалпыға бірдей декларациясын қай жылы қабылдады?", v: ["1948 жылы", "1947 жылы", "1945 жылы", "1949 жылы", "1951 жылы"], ans: 0 },
+      { p: 20, q: "«Олигархияның темірдей заңы» теориясының авторы:", v: ["Р.Михельс", "Б.Барбер", "И.Шумпетер", "Г.Моска", "А.Бентли"], ans: 0 },
+      { p: 20, q: "Зерттеушілердің қайсысы элитаны тұйық каста деп ұғындырған?", v: ["Р. Шварценберг", "У Кларк", "К.Макферсон", "Б.Барбер", "Г Моска"], ans: 0 },
+      { p: 20, q: "Кандидаттың тұлғалық сапаларына, оның адамдарға ұнау қабілетіне бағытталған элитаны іріктеу жүйесі:", v: ["антрепренерлік", "өкілеттілік", "гильдий жүйесі", "авторитарлық", "номенклатуралық"], ans: 0 },
+      { p: 20, q: "Элитаның қай іріктеу жүйесі жабықтылықпен, үміткерлерді элитаның өзінің төмен жігінен жоғары лауазымға іріктеуімен сипатталады:", v: ["гильдий жүйесі", "төтенше", "тікелей", "ашық–ресми", "номенклатуралық"], ans: 0 },
+
+      // Page 21
+      { p: 21, q: "Саяси режимнің сипатына қарай саяси жүйелер мынандай болып бөлінеді:", v: ["Авторитарлық, тоталитарлық, демократиялық", "Ашық және жабық", "Сайысқа түсетін және әлеуметтік табыстыратын", "Дамушы және кертартпа", "Төтенше және дистрибутивті"], ans: 0 },
+      { p: 21, q: "Әлеуметтік –экономикалық құрылым формациясы мен сипатының типіне сәйкес саяси жүйелер мынандай болады:", v: ["Құл иеленушілік, феодалдық, буржуазиялық, социалистік", "Авторитарлық, тоталитарлық, демократиялық", "Сайысқа түсетін және әлеуметтік табыстыратын", "Ашық және жабық", "Дамушы және кертартпа"], ans: 0 },
+      { p: 21, q: "Саяси ұйымдасқан қоғамды анықтау үшін “мемлекет” терминін алғаш қолданған кім?", v: ["Н.Макиавелли", "Д.Локк", "Т.Гоббс", "Ж.Боден", "Д.Дидро"], ans: 0 },
+      { p: 21, q: "Аристотель бойынша көпшілік билейтін идеалды мемлекеттің түрі:", v: ["Полития", "Технократия", "Маникратия", "Автократия", "Ноократия"], ans: 0 },
+      { p: 21, q: "Билікті жүргізуші әлеуметтік топтар, таптар, ұйымдар мен мемлекеттер арасындағы өзара қатынастарды реттейтін, қоғамда тұрақтылық пен тәртіпті қамтамасыз ететін ұйымдар, мекемелер мен институттар жиынтығын қалай атайды?", v: ["Саяси жүйе", "Саяси сана", "Саяси мәдениет", "Саяси әлеуметтену", "Саяси идеология"], ans: 0 },
+      { p: 21, q: "Азаматтық қоғам тұғырнамасын жасауда ерекше еңбек еткен атақты саяси ғалымды ата:", v: ["Гегель", "Т.Пейн", "Т.Гоббс", "Макиавелли", "Ш. Монтескье"], ans: 0 },
+
+      // Page 22
+      { p: 22, q: "Жеке адам құқығы мәселесіне аса зор үлес қосып, тарихта өшпес із қалдырған ойшылдарды ата:", v: ["барлық жауап дұрыс", "Т.Джефферсон, Т.Пейн", "Т.Гоббс, Дж.Локк", "Ш.Монтескье, Ж.Ж.Руссо", "Ж.Ж.Руссо, И.Кант"], ans: 0 },
+      { p: 22, q: "Саяси жүйелер теориясының негізін салған:", v: ["Д.Истон", "Н.Макиавелли", "Т.Гоббс", "Дж.Милль", "Ж.Блондель"], ans: 0 },
+      { p: 22, q: "Саяси мәдениет типіне байланысты саяси жүйелердің қандай түрлері ажыраттылады?", v: ["ағылшын- американдық, континенталды – еуропалық, индустрияландыруға дейінгі, тоталитарлық", "Ашық және жабық", "Командалық және сайысқа түсу", "Демократиялық және автократиялық", "Дамушы және кертартпа"], ans: 0 },
+      { p: 22, q: "Қай елдерде абсолюттік монархия орын алған:", v: ["Сауд Арабиясы, Катар, Оман, БАЭ", "Дания, Австрия, Швейцария", "Жапония, Испания, Оңтүстік Корея", "Ұлыбритания, Австралия, Канада", "Бразилия, Аргентина, Чили"], ans: 0 },
+      { p: 22, q: "Мемлекеттің түрі ретінде президенттік республика алғаш рет қай елде енгізілді?", v: ["АҚШ", "Франция", "Германия", "Италия", "Австрия"], ans: 0 },
+      { p: 22, q: "Платонның кемелді мемлекетінде басқарушы бола алатындар:", v: ["философтар", "қолбасшылар", "қолөнершілер", "саудагерлер", "жер иеленушілер"], ans: 0 },
+
+      // Page 23
+      { p: 23, q: "Қай елде бірінші болып саяси әлеуметтендіру теориясы белсенді түрде дамыды:", v: ["АҚШ-та", "Францияда", "Ұлыбританияда", "Ресейде", "Германияда"], ans: 0 },
+      { p: 23, q: "Ғылымға алғаш рет «әлеуметтендіру» терминін кім енгізді?", v: ["Ф.Гидденс", "К.Маркс", "Г.Моска", "О.Конт", "Р.Мертон"], ans: 0 },
+      { p: 23, q: "Қай ойшылдың еңбектерінде бірінші рет «саяси мәдениет» термині пайда болды?", v: ["Гердер", "Платон", "Кант", "Гегель", "Ницше"], ans: 0 },
+      { p: 23, q: "1999жылдың 10 қаңтарында Н.Ә.Назарбаев мажоритарлық жүйенің қай түрі бойынша Қазақстан Республикасының Президенті болып сайланды?", v: ["Абсолютті", "Салыстырмалы", "Пропорционалдық", "Тура", "Өкілдік"], ans: 0 },
+      { p: 23, q: "Саяси субмәдениет дегенімі – бұл:", v: ["Қоғамның бір тобының саяси мақсаттары мен құндылықтары ұлттық саяси мәдениеттен ерекше байқалатындығы", "Рухани құбылыстар мен символдардың жиынтығы", "Саяси объектілерге бағдарлайтын жүйе", "Мінез- құлық типтік үлгілерінің жиынтығы", "Нормативті талаптардың көрініс беруі"], ans: 0 },
+      { p: 23, q: "Саяси мәдениеттің үш «таза» түрінің (дәстүрлік, бағынушылық, белсенділік) типологиясының авторлары:", v: ["Г.Алмонд, С.Верба", "Ф.Хайек, Р.Нозик", "М.Вебер, И.Шумпетер", "Г.Моска, В.Парето", "О.Тоффлер, Е.Масуда"], ans: 0 },
+
+      // Page 24
+      { p: 24, q: "Мына ғалымдардың қайсысы алғаш рет «идеология» терминін енгізді?", v: ["А.Дестют де Траси", "Э.Берк", "Платон", "В.Парето", "Д.Локк"], ans: 0 },
+      { p: 24, q: "Халықаралық қатынастар – бұл:", v: ["Ұлтаралық және мемлекетаралық қатынастар саласындағы қоғамдық қатынастардың түрі", "Саясаттағы адамдар, халықтар арасында жүзеге асатын байланыстар", "Халықтардың өзара әрекеттесу формалары мен қатынастарының жиынтығы", "Халықаралық деңгейде мемлекеттер мен халықтар арасындағы өзара қарымқатынастарды реттейтін саясат", "Қоғамның саяси жүйесінің қызмет ету тәсілі"], ans: 0 },
+      { p: 24, q: "Сыртқы саясат – бұл:", v: ["Халықаралық аренада мемлекеттер мен халықтар арасында өзара қарым-қатынастарды реттейтін саясат", "Саясатта адамдар арасында жүзеге асатын байланыстар", "Халықтардың өзара әрекет формалары мен қатынастарының жиынтығы", "Ұлтаралық және мемлекетаралық қатынастар саласындағы қоғамдық қатынастардың түрі", "Қоғамның саяси жүйесінің әрекетету тәсілі"], ans: 0 },
+      { p: 24, q: "Халықаралық саясат – бұл:", v: ["Әлемдік деңгейде мемлекеттік және топтық мүдделерді жүзеге асыру үшін іс-әрекетті және мемлекеттер арасындағы қатынастарды реттейтін саясат", "Мемлекеттер мен халықтардың халықаралық аренадағы өзара қарама-қатынастарын реттейтін саясат", "Халықтардың өзара әрекеттестік формалары мен қарым – қатынастар жиынтығы", "Ұлтаралық және мемлекетаралық қатынас саласындағы қоғамдық қатынастар түрі", "Қоғамның саяси жүйесінің әрекет ету тәсілі"], ans: 0 },
+      { p: 24, q: "Геосаясат тарихына елеулі әсерін тигізген «Хартленд» («Орталық жер») тұжырымдамасының авторы:", v: ["Х.Макиндер", "Ф Ратцель", "К.Хаусхофер", "Г.С.Трубецкой", "Р.Челлен"], ans: 0 },
+      { p: 24, q: "Ұлттық мемлекеттің түбірлі мүдде- қажеттіліктерінің өз саяси көсемдерінің іс-әрекет қызметінде көрініс табуы:", v: ["Ұлттық мүдде", "Ұлттық сана", "Ұлттық мәселе", "Ұлттық қауіпсіздік", "Ұлттық саясат"], ans: 0 },
+
+      // Page 25
+      { p: 25, q: "«Ұлттық мүдде» тұжырымдамасының авторы:", v: ["Г.Моргентау", "Ф.Фукуяма", "Е.Масуда", "У.Кларк", "А.Белл"], ans: 0 },
+      { p: 25, q: "Мемлекеттің ішкі саясатының оның кеңістіктегі жағдайына аса тәуелділігі мен байланысын ашып көрсететін саяси тұжырымдама:", v: ["Геосаясат", "Пацифизм", "Плюрализм", "Протекционизм", "Этатизм"], ans: 0 },
+      { p: 25, q: "Қазақстан Республикасы қашан БҰҰ-ға мүше болып кірді?", v: ["1992 жылы", "1991 жылы", "1993 жылы", "1994 жылы", "1995 жылы"], ans: 0 },
+      { p: 25, q: "Саяси болжам дегеніміз:", v: ["Белгілі бір әлеуметтік уақыт пен кеңістік шекарасындағы саяси құбылыстардағы болатын ықтимал өзгерістерді, жағдайларды түсіндіру", "Негізгі мақсаттар мен міндеттерді түсіндіру", "Қоғамның жалпы әлеуметтік – саяси мақсаттар мен құндылықтардың төңірегіндегі бірігуі, интеграциясы", "Саяси құбылыстардың даму барысы", "тұлғаның саяси қалыптасу процесі"], ans: 0 },
+      { p: 25, q: "Саяси болжаудың негізгі мақсаты:", v: ["Қабылданатын саяси шешімдердің тиімділігі мен нәтижелігін көтеру", "Оқиғалардың дамуының керек емес нәтижелерін болдырмау", "Шарасыздыққа бейімделу", "нағыз құбылыстың мүмкін дамуын тездету", "даму бағдарламасын баяндау"], ans: 0 },
+      { p: 25, q: "“Жаһандастыру” терминін ғаламдық үйлестіру жүйесіндегі саяси және басқа да әлеуметтік процестерді қарастыруға мүмкіндік береді, адам санасының жаһандық өлшемін қалыптастырады деп түсіндірген бірінші зерттеуші кім?", v: ["Р.Робертсон", "С.Хантингтон", "Ф.Фукуяма", "Т.Левитт", "Г.Алмонд"], ans: 0 },
+
+      // Page 26
+      { p: 26, q: "Қазіргі заманның жаһандық мәселелерінің туындауының себебі:", v: ["әлемдік өркениеттің біркелкі дамымауы", "Аппатты жағдайлар", "қарулану", "әлемдік өркениеттің біркелкі дамуы", "азық- түлік мәселелері"], ans: 0 },
+      { p: 26, q: "Планетадағы өркениетке және жалпы өмір сүруге қауіп- қатер төндіретін әлемдік соғыс проблемасын болдырмау қай проблемалар қатарына жатады:", v: ["Жалпы дүниежүзілік жаһанды проблемалар", "Жалпы планетарлық жаһанды проблемалар", "Жалпы адамдық жаһанды проблемалар", "Экологиялық проблемалар", "Азық-түлік проблемалары"], ans: 0 },
+      { p: 26, q: "Қоғам мен тұлға қатынасын, оны азат ету және жан-жақты даму, болашағын жақсарту мәселелерін айқындайтын гуманизация үрдісі қай проблемалар қатарына жатады?", v: ["Жалпы адамдық жаһанды проблемалар", "Қарулану проблемалары", "Қоршаған ортаны қорғау проблемалары", "Халықаралық терроризм проблемалары", "Аппаттық жағдайларды болдырмау проблемасы"], ans: 0 },
+      { p: 26, q: "“Өркениеттердің қақтығысы және әлемдік тәртіптің қайта құрылуы” атты кітаптың авторы, қазіргі заманның зерттеушісі:", v: ["С.Хантингтон", "О.Шпенглер", "А.Мальро", "Ф.Фукуяма", "Ю.Хабермас"], ans: 0 },
+      { p: 26, q: "“Қазақстан Республикасының алға қарай тұрақты жылжуының негізгі шарты:", v: ["Алға қойған мақсатқа жетудегі қоғамның тұтастығы", "Экономикалық өсу", "Халықаралық жағдайлардың қолайлы болуы", "Әлеуметтік ауқаттылық", "Шетелдермен қарым-қатынас"], ans: 0 },
+
+      // Page 27
+      { p: 27, q: "Сыртқы саяси келісімдер жүргізіп, шешімдерге келу үшін мемлекеттердің жоғарғы басшыларының кездесуі қалай аталады?", v: ["Саммит", "Ұлттық жиналыс", "Еуроцентризм", "Социум", "Форум"], ans: 0 },
+      { p: 27, q: "1992 жылы “Байқоңыр” ғарыш айлағы Ресей Федерациясына пайдалануға неше жылға берілді?", v: ["20 жылға", "10 жылғы", "15 жылға", "30 жылға", "25 жылға"], ans: 0 },
+      { p: 27, q: "Конфликтіге түскен жақтардың куштері тең болса, ол конфликтінің сипаты қандай болады?", v: ["Өткір және қысқа", "Қысқа және баяу", "Өткір және баяу", "барлық жауабы дұрыс", "дұрыс жауабы жоқ"], ans: 0 },
+      { p: 27, q: "Тоталитарлық жүйеден демократиялық жүйеге өту кезін, яғни, өтпелі кезең қажеттігін алғаш кім дәлелдеді?", v: ["Токвиль", "Аристотель", "Платон", "Демокрит", "Гегель"], ans: 0 },
+      { p: 27, q: "Антидемократиялық тәртіп нешеге бөлінеді?", v: ["2", "6", "5", "4", "3"], ans: 0 },
+      { p: 27, q: "Өз халқының, мемлекетінің мақсат – мүддесін сезініп, біліп, оны іске асыруға тырысушылықты қалай атайды?", v: ["Ұлттық мүдде", "Ұлттық саясат", "Ұлттық қауіпсіздік", "Халықаралық қатынас", "дұрыс жауабы жоқ"], ans: 0 },
+
+      // Page 28
+      { p: 28, q: "1994 жылы сәуір айында қай қалада “Қазақстан мен ҚХР-дың арасындағы мемлекеттік шекараның өтуі туралы” шартқа қол қойылды?", v: ["Алматыда", "Астанада", "Қарағандыда", "Семейде", "Шымкентте"], ans: 0 },
+      { p: 28, q: "Модернизация ұғымы нені білдіреді?", v: ["Жаңару", "Экономиканың күшті дамуы", "Мәдениеттің дамуының төмендеуі", "Авторитаризмнің күшеюі", "жаңару мен ескі жүйе аралығында болу"], ans: 0 },
+      { p: 28, q: "Ежелгі Римде басы бос, бірақ саяси тең құқы жоқ төменгі топтың адамдары мен ақсүйектер арасындағы дау-жанжалдың нәтижесінде, халық билігін білдіретін қандай жаңа орган пайда болды?", v: ["Халықтық трибунат", "Халықтар ұйымы", "Халық жиналысы", "Ұлттық жиналыс", "Билер жиналысы"], ans: 0 },
+      { p: 28, q: "Басқару түрі бойынша Қазақстан – бұл:", v: ["Президенттік республика", "Парламенттік республика", "Жартылай президенттік", "Демократиялық республика", "Жартылай парламенттік"], ans: 0 },
+      { p: 28, q: "Сайлау жүйесіне қандай шаралар кіреді?", v: ["барлық жауап дұрыс", "Сайлауды материалдық жағынан қамтамасыз ету", "Кандидаттарды ұсынудың тәртібі", "Сайлауды ұйымдастыру", "Сайлауды өткізу"], ans: 0 },
+      { p: 28, q: "Ғылымға алғаш рет «әлеуметтендіру» терминін кім енгізді?", v: ["Ф.Гидденс", "О.Конт", "К.Маркс", "Г.Моска", "Р.Мертон"], ans: 0 },
+      { p: 28, q: "Қай ойшылдың еңбектерінде бірінші рет «саяси мәдениет» термині пайда болды?", v: ["Гердер", "Кант", "Платон", "Гегель", "Ницше"], ans: 0 },
+
+      // Page 29
+      { p: 29, q: "Қай жылы АҚШ-тың Колумбия колледжінде профессор Фрэнсис Либер «Тарих және саяси ғылым» деген кафедраны ашты?", v: ["1857 жылы", "1865 жылы", "1901 жылы", "1890 жылы", "1765 жылы"], ans: 0 },
+      { p: 29, q: "Саяси субмәдениет дегенімі – бұл:", v: ["Қоғамның бір тобының саяси мақсаттары мен құндылықтары ұлттық саяси мәдениеттен ерекше байқалатындығы", "Мінез- құлық типтік үлгілерінің жиынтығы", "Рухани құбылыстар мен символдардың жиынтығы", "Саяси объектілерге бағдарлайтын жүйе", "Нормативті талаптардың көрініс беруі"], ans: 0 },
+      { p: 29, q: "Қоғам мен тұлға қатынасын, оны азат ету және жан-жақты даму, болашағын жақсарту мәселелерін айқындайтын гуманизация үрдісі қай проблемалар қатарына жатады?", v: ["Жалпы адамдық жаһанды проблемалар", "Қарулану проблемалары", "Қоршаған ортаны қорғау проблемалары", "Халықаралық терроризм проблемалары", "Аппаттық жағдайларды болдырмау проблемасы"], ans: 0 },
+      { p: 29, q: "Еуразиялық одақ құру идеясы қай жылы ұсынылған еді?", v: ["1994 жылы", "1991 жылы", "1992 жылы", "1993 жылы", "1995 жылы"], ans: 0 },
+      { p: 29, q: "Қандай көрнекті саясаттанушы саяси партиялардың дамуы 3 кезеңнен тұрады деген?", v: ["М.Вебер", "Г.Алмонд", "А.Боднар", "Дюги", "Макиавелли"], ans: 0 },
+
+      // Page 30
+      { p: 30, q: "Үнемі жақтап дауыс беретін сайлаушылары , белсенділері көп болатын, бірақ ресми мүшелері болмайтын партияны ата :", v: ["Бұқаралық", "Кадрлық", "Авангардтық", "Сайлаушылар", "Парламенттік"], ans: 0 },
+      { p: 30, q: "Өздерінің конституциялық құқықтарын, парламент мінбесін, бұқаралық ақпарат құралдарын пайдаланып, белгілі бір қоғамдық пікір тудыру арқылы билеуші партияға ықпал жасауға тырысатын партиялар:", v: ["Оппозициялық", "Авангардтық", "Құпия партиялар", "Сайлаушылар", "Фашистік"], ans: 0 },
+      { p: 30, q: "Экологиялық бағыттағы ұйымдарды ата:", v: ["“ Невада Семей”, “ Арал -Азия Қазақстан”", "“ Мемориал”", "“Атамекен”", "“Жерұйық”, “Шаңырақ”", "“Азат”, “Лад;"], ans: 0 },
+      { p: 30, q: "Мемлекеттің пайда болуы және мәні жөніндегі, қоғамдық келісім теориясы өкілдерін ата:", v: ["Т.Гоббс, Г.Гроций, Ж.Ж.Руссо", "А.Ратцель, В.Соловьев, Б.Чичерин", "Е.Дюринг, Л.Гумплович, К.Каутский", "Ф.Аквинский, А.Августин", "К.Маркс, Ф.Энгельс"], ans: 0 },
+      { p: 30, q: "Партиялардың арасында алған дауыс пропорциясына сәйкес мандаттарды бөлетін сайлау жүйесі:", v: ["Пропорционалды", "Мажоритарлы", "Преференциалды", "Плюралды", "Тоталитарлы"], ans: 0 },
+      { p: 30, q: "Демографиялық саясат дегеніміз не?", v: ["Халықтың ұдайы өсіп-өнуіне және жасөспірімдерді әлеуметтендіру процесіне ықпал етуді қамтитын мемлекеттік шаралар жүйесі", "Халықтың санының өсуіне ықпалын тигізетін саясат", "Мемлекеттің ішкі саясатындағы жалпы бағыт", "Халықтың өлім- жітімінің азаюына әсерін тигізетін саясат", "Елдің қаржылық жүйесінің негізіндегі ақша өлшем бірлігінің құндылығын анықтайтын саясат"], ans: 0 },
+
+      // Page 31
+      { p: 31, q: "“Демографиялық жарылыс” ұғымына қарама-қарсы ұғым?", v: ["Депопуляция", "Деполитизация", "Денонсация", "Дестабилизация", "Децентрализация"], ans: 0 },
+      { p: 31, q: "Өсіп-өнуге шек қою саясатын бірінші болып жариялаған ел:", v: ["Үндістан", "Қытай", "Бразилия", "Австрия", "Канада"], ans: 0 },
+      { p: 31, q: "Қазақстандағы демографиялық саясат теориясының негізін салушы:", v: ["М.Тәтімов", "М.Асылбеков", "Б.Досмағамбетов", "Г.Демаков", "Ә.Ғалиев"], ans: 0 },
+      { p: 31, q: "Белгілі бір тарихи қалыптасқан, өз қауымдастығының бірлігін сезінетін адамдар жиынтығы:", v: ["Этнос", "Ұлыс", "Ұлт", "Географиялық қауымдастық", "Нәсілдік қауымдастық"], ans: 0 },
+      { p: 31, q: "Ұлттық мүдделерді есепке алуға, үйлестіруге және іске асыруға бағытталған мемлекет тарапынан жүргізілетін шаралар жүйесі:", v: ["Ұлттық саясат", "Ұлтаралық қатынас", "Ұлттық сана және сана- сезім", "Ұлттық қауіпсіздік", "Ұлттық мүдделер"], ans: 0 },
+      { p: 31, q: "Басқалардың пікіріне, сеніміне, тәртібіне шыдамдылық көрсету, саясатта алуан пікірлікті, оппозицияның кең мағынасында жұмыс істеуіне мүмкіндік беруді, олардың ой-пікірлеріне түсіністікпен қарау қалай аталады?", v: ["толеранттық", "позиция", "иерархия", "страта", "конфронтация"], ans: 0 },
+
+      // Page 32
+      { p: 32, q: "Саяси режимнің сипатына қарай саяси жүйелер мынандай болып бөлінеді:", v: ["Авторитарлық, тоталитарлық, демократиялық", "Ашық және жабық", "Сайысқа түсетін және әлеуметтік табыстыратын", "Дамушы және кертартпа", "Төтенше және дистрибутивті"], ans: 0 },
+      { p: 32, q: "Саяси ұйымдасқан қоғамды анықтау үшін “мемлекет” терминін алғаш қолданған кім?", v: ["Н.Макиавелли", "М.Вебер", "Ф.Аквинский", "Ж.Ж.Руссо", "А.Августин"], ans: 0 },
+      { p: 32, q: "Мемлекеттің түрі ретінде президенттік республика алғаш рет қай елде енгізілді?", v: ["АҚШ", "Франция", "Германия", "Италия", "Австрия"], ans: 0 },
+      { p: 32, q: "Авторитарлық режимнің әдеттегі тірегі:", v: ["Әскер", "Халық", "Парламент", "Шіркеу", "Бюрократия"], ans: 0 },
+      { p: 32, q: "“Халық басқаруы, халық таңдаған және халық үшін таңдалған” деген демократияның анықтамасы кімдікі?", v: ["А.Линкольндікі", "Т.Джефферсондікі", "Адамсудікі", "Д.Вашингтондікі", "Ф.Рузвельттікі"], ans: 0 },
+      { p: 32, q: "Тоталитарлық режимнің қай түрінде бірыңғай коммунистік идеология үстемдік етеді?", v: ["Әскери - бюрократиялық", "Теократиялық", "Тирания", "фашизм"], ans: 0 },
+
+      // Page 33
+      { p: 33, q: "Тоталитарлык режимді неше турге болуге болады?", v: ["7", "6", "5", "4", "3"], ans: 0 },
+      { p: 33, q: "Авторитаризмнің күшейген түрі?", v: ["Тоталитарлық", "Фашизм", "демократиялық", "ұлттық демократиялық", "жартылай фашистік"], ans: 0 },
+      { p: 33, q: "Тарихтағы атақты ойшылдардың саясат жөнінде, саясаттану жүйесі жөніндегі идеяларын, концепцияларын зерттеуі не болып табылады?", v: ["Саяси ой", "Саяси жүйе", "Саяси тарих", "Саяси сана", "Философия"], ans: 0 },
+      { p: 33, q: "ХХ ғасырдың 20 жылдары Фон Барталанфи қандай ұғымды ғылыми айналымға енгізді?", v: ["Жүйе", "Саяси сана", "Саяси партиялар", "Саяси идеология", "Элита"], ans: 0 },
+      { p: 33, q: "Саяси жүйе теориясын ХХ ғасырдың 50 жылдарында қандай америка саясаттанушысы ойлап тапты?", v: ["Д.Истон", "П.Шарон", "Л.Фон Барталанфи", "Т.Парсонс", "Г.Алмонд"], ans: 0 },
+      { p: 33, q: "Демократия қай ғасырда пайда болды?", v: ["Б.з.б. V ғасыр;", "Б.з.б. І ғасыр;", "Б.з.б. VII ғасыр;", "Б.з.б. ІІІ ғасыр;", "Б.з.б. IV ғасыр;"], ans: 0 },
+
+      // Page 34
+      { p: 34, q: "Демократияның классикалық теориясының өзіндік ерекшеліктері бар, адамдар тең бәрі де саяси шешімдерді қабылдауға қатысуы керек деген тезиске байланысты, Ж.Ж.Руссо бұл мәселені қай еңбегінде жан –жақты қарастырылған?", v: ["“Қоғамдық келісім”", "“Қоғамның саяси жүйесі”", "“Демократия”", "“Демократия алғышарттары”", "“Демократия нысандары”"], ans: 0 },
+      { p: 34, q: "Қандай АҚШ-тың Конституциясы авторларының бірі мынадай идеяларды ұсынған: “қоғамда өзіндік мүдделері бар әр түрлі топтар болған сайын олардың ішіндегі бір топ басымдық ету қаупі азаяды да, сонымен бірге басқа топтардың сенімді қорғалуына кепілдік көбейеді деген?", v: ["Дж.Мэдисон", "М.Рокар", "А. Бентли", "Дж.Локк", "Ш.Монтескье"], ans: 0 },
+      { p: 34, q: "Билікті жүргізуші әлеуметтік топтар, таптар, ұйымдар мен мемлекеттер арасындағы өзара қатынастарды реттейтін, қоғамда тұрақтылық пен тәртіпті қамтамасыз ететін ұйымдар, мекемелер мен институттар жиынтығын қалай атайды?", v: ["Саяси жүйе", "Саяси идеология", "Саяси сана", "Саяси мәдениет", "Саяси әлеуметтену"], ans: 0 },
+      { p: 34, q: "Мемлекет деген ұғым неше мағынада қолданылады?", v: ["2", "3", "4", "5", "6"], ans: 0 },
+      { p: 34, q: "Мемлекет қандай қоғамда дүниеге келді?", v: ["Құл иеленушілік", "Алғашқы қауымдық", "Феодалдық", "барлық жауап дұрыс", "дұрыс жауабы жоқ"], ans: 0 },
+      { p: 34, q: "Мемлекет дегеніміз не?", v: ["белгілі бір аумақ шеңберінде адамдардың әлеуметтік топтар, таптар мен бірлестіктердің қатынастары мен қызметтерін ұйымдастыратын, қоғамның саяси жүйесінің негізгі элемент", "Ортақ мүдде негізінде құралған адамдардың ерікті одағы;"], ans: 0 },
+
+      // Page 35
+      { p: 35, q: "Мемлекеттің ішкі функцияларына нелер жатады?", v: ["барлық жауап дұрыс", "Экономикалық саладағы мәселелерді шешеді", "әлеуметтік өмірді ұйымдастырады", "Заңдылықты қамтамасыз етеді", "мәдени-тәрбиелік салада қамқорлық жасайды"], ans: 0 },
+      { p: 35, q: "Қазақстан Республикасының қандай азаматтары сайлауға қатыса алады?", v: ["Қазақстан Республикасының 18 жасқа толған кез келген азамат", "Қазақстандағы кез келген азамат", "Тек лауазымды және мүліктік жағдайы бар азаматтар", "Қазақстан Республикасының мемлекеттік органдарында қызмет ететін азаматтар ғана", "дұрыс жауабы жоқ"], ans: 0 },
+      { p: 35, q: "1999жылдың 10 қаңтарында Н.Ә.Назарбаев мажоритарлық жүйенің қай түрі бойынша Қазақстан Республикасының Президенті болып сайланды?", v: ["Абсолютті", "Пропорционалдық", "Салыстырмалы", "Кампаративистік", "Пропорционалдық - салыстырмалы"], ans: 0 },
+      { p: 35, q: "Маслихат депутаты болып Қазақстан Республикасының неше жасқа толған азаматы сайлана алады?", v: ["20", "1", "19", "2", "22"], ans: 0 },
+      { p: 35, q: "Азаматтық қоғам тұғырнамасын жасауда ерекше еңбек еткен атақты саяси ғалымды ата:", v: ["Гегель", "Ж.Ж.Русс", "Т.Пейн", "Т.Гоббс", "Ш.Монтескье"], ans: 0 },
+      { p: 35, q: "Саяси институттардың ең негізгісін ата:", v: ["Мемлекет"], ans: 0 },
+
+      // Page 36
+      { p: 36, q: "Мемлекеттік биліктің демократиялық түрі алғаш рет қай елдерде пайда болды?", v: ["Ежелгі Римде және Ежелгі Грецияда", "Ежелгі Римде", "Ежелгі Үндістанда", "барлық жауап дұрыс", "Ежелгі Грецияда"], ans: 0 },
+      { p: 36, q: "Афинадағы халық кеңесіне неше жасқа толған азамат қатыса алады?", v: ["20", "16", "17", "18", "19"], ans: 0 },
+      { p: 36, q: "Либерализм идеологиясының негізін салушы?", v: ["Д.Локк", "Г.Спенсе", "Ж.Боден", "Г.Тард", "К.Маркс"], ans: 0 },
+      { p: 36, q: "1861 жылы бірінші көпшілік партия болып құрылған партияны ата:", v: ["Англияның либералдық партиясы", "Үндістанның ұлттық конгресс партиясы", "АҚШ-ғы республикалық партиясы", "АҚШ-ң демократиялық партияс", "Швецияның социал-демократиялық партиясы"], ans: 0 },
+      { p: 36, q: "Д.Истон идеяларын жалғастырған әлеуметтанушыны ата:", v: ["Г.Алмонд", "У.Ростоу", "Ж.Блондел", "П.Шарон", "Ф.Борталанфи"], ans: 0 },
+      { p: 36, q: "Саяси институттардың ең негізгісін ата:", v: ["Мемлекет", "Саяси партиялар", "Кәсіподақта", "Бірлестіктер", "Ұйымда"], ans: 0 },
+
+      // Page 37
+      { p: 37, q: "Жалпы мақсатқа жету үшін партиялардың жасаған бірлігін қалай атайды?", v: ["Коалиция", "Ұйым", "Партия", "Жүйе", "Дұрыс жауабы жоқ"], ans: 0 },
+      { p: 37, q: "Бірінші Бүкіл қазақтық съезд Орынборда қай жылы өтті?", v: ["1917 жыл", "1915 жылы", "1916 жылы", "1918 жылы", "1919 жылы"], ans: 0 },
+      { p: 37, q: "«Алаш» теориясы сияқты 1917 жылы күзде Қазақстанда қандай партия құрылды?", v: ["«Үш жүз»", "«Қазақ»", "«Азат»", "«Желтоқсан»", "«Азамат»"], ans: 0 },
+      { p: 37, q: "Саяси бастаушы ұғымы қай ғасырда пайда болды?", v: ["XIX ғасырда", "XX ғасырда", "XXI ғасырда", "XVII ғасырда", "XVI ғасырда"], ans: 0 },
+      { p: 37, q: "Мемлекеттің пайда болуы және мәні жөніндегі, қоғамдық келісім теориясы өкілдерін ата:", v: ["Т.Гоббс, Г.Гроций, Ж.Ж.Руссо", "А.Ратцель, В.Соловьев, Б.Чичерин", "Е.Дюринг, Л.Гумплович, К.Каутский", "Ф.Аквинский, А.Августин", "К.Маркс, Ф.Энгельс"], ans: 0 },
+      { p: 37, q: "Петиция дегеніміз не?", v: ["Жазбаша жоғарғы үкіметке жолданатын ұжымдық түрде жазылған өтініш", "Ерекше маңызды мәселе туралы барлық халықтың пікірін сұрау, анықтау", "Белгілі бір мәселеге, іске ұстаған көзқарас", "Байлардың билігі, ақшаның үстемдігі", "біраз халықтың қайыршылануы"], ans: 0 },
+
+      // Page 38
+      { p: 38, q: "Партияның әрбір сайлау округында депутаттық орынды көп дауыс алуымен иеленетін сайлау жүйесі қалай аталады?", v: ["Мажоритарлы", "Пропорционалды", "Преференциалды", "Плюралды", "Тоталитарлы"], ans: 0 },
+      { p: 38, q: "Қоғамда әлеуметтік теңсіздікті, оның жікке бөлінуін сипаттайтын түсінік:", v: ["Әлеуметтік стратификация", "Әлеуметтік құрылым", "Әлеуметтік – таптық құрылым", "Әлеуметтік жүйе", "Қоғамдық жүйе"], ans: 0 },
+      { p: 38, q: "Бірнеше егеменді мемлекеттік құрылымдар бір одақтық мемлекетке бірігетін мемлекеттік құрылыс формасы:", v: ["Федерация", "Унитарлық мемлекет", "Конфедерация", "Монархия", "Республика"], ans: 0 },
+      { p: 38, q: "Көппартиялықты, билік бөлінісін, жария оппозицияның болуын, көпшіліктің басымдығы принципін мойындауды білдіретін саясат саласындағы ілім:", v: ["Плюрализм", "Пассионарлық", "Пацифизм", "Этатизм", "Тоталитаризм"], ans: 0 },
+      { p: 38, q: "Саяси режим дегеніміз:", v: ["Белгілі бір мемлекеттегі билікті жүзеге асырудың құралдары мен әдістерінің жиынтығы", "Мемлекеттің стратегиясы мен тактикасын жетілдіретін өкілеттігі бар тұлғалар немесе органдар жиынтығы", "Соғыстан кейінгі экономиканы азаматтық тауарлар шығаратын өндіріске көшіру", "Нақты қоғамдық-саяси негізге сүйенетін саяси тәжірибе мен идеология", "Саяси жүйедегі негізгі өзгерістің тәсілі"], ans: 0 },
+
+      // Page 39
+      { p: 39, q: "Өзінің қозғалысына сипаттама беру үшін “тоталитаризм” терминін саяси лексиконға енгізуші:", v: ["Муссолини", "Гитлер", "Наполеон", "Сталин", "Мао Цзе Дун"], ans: 0 },
+      { p: 39, q: "Саяси тұтастықтың ыдырауына әкелетін саяси процестің тәртібі:", v: ["Құлдырау", "Көтеріліс", "Коллапс", "Катарсис", "Катаклизм."], ans: 0 },
+      { p: 39, q: "Саяси жетекшінің рөлі мен беделін шыңына жеткізу саяси үрдістің қай түрін сипатттайды?", v: ["Харизматикалық", "Топтық;", "Рационалды", "Идеократтық", "Этатистік емес"], ans: 0 },
+      { p: 39, q: "«Олигархияның темірдей заңы» теориясының авторы:", v: ["Р.Михельс", "И.Шумпетер", "Б.Барбер", "Г.Моск", "А. Бентли"], ans: 0 },
+      { p: 39, q: "Элитаның қай іріктеу жүйесі жабықтылықпен, үміткерлерді элитаның өзінің төмен жігінен жоғары лауазымға іріктеуімен сипатталады:", v: ["Гильдий жүйесі", "Ашық – ресми", "Төтенше", "Тікелей", "Ресми емес"], ans: 0 },
+      { p: 39, q: "Платонның кемелді мемлекетінде басқарушы бола алатындар:", v: ["Философтар", "Жер иеленушілер", "Қолбасшылар", "Қолөнершілер", "Саудагерлер"], ans: 0 },
+
+      // Page 40
+      { p: 40, q: "Сыртқы саясат – бұл:", v: ["Халықаралық аренада мемлекеттер мен халықтар арасында өзара қарым-қатынастарды реттейтін саясат", "Саясатта адамдар арасында жүзеге асатын байланыстар", "Халықтардың өзара әрекет формалары мен қатынастарының жиынтығы", "Ұлтаралық және мемлекетаралық қатынастар саласындағы қоғамдық қатынастардың түрі", "Қоғамның саяси жүйесінің әрекетету тәсілі"], ans: 0 },
+      { p: 40, q: "Халықаралық саясат – бұл:", v: ["Әлемдік деңгейде мемлекеттік және топтық мүдделерді жүзеге асыру үшін іс-әрекетті және мемлекеттер арасындағы қатынастарды реттейтін саясат", "Мемлекеттер мен халықтардың халықаралық аренадағы өзара қарама-қатынастарын реттейтін саясат", "Халықтардың өзара әрекеттестік формалары мен қарым – қатынастар жиынтығы", "Ұлтаралық және мемлекетаралық қатынас саласындағы қоғамдық қатынастар түрі", "Қоғамның саяси жүйесінің әрекет ету тәсілі"], ans: 0 },
+      { p: 40, q: "«Ұлттық мүдде» тұжырымдамасының авторы:", v: ["Г.Моргентау", "У.Кларк", "Ф.Фукуяма", "Е.Масуда", "А. Белл"], ans: 0 },
+      { p: 40, q: "Мемлекеттің ішкі саясатының оның кеңістіктегі жағдайына аса тәуелділігі мен байланысын ашып көрсететін саяси тұжырымдама:", v: ["Геосаясат", "Пацифизм", "Плюрализм", "Протекционизм", "Этатизм"], ans: 0 },
+      { p: 40, q: "Қазақстан Республикасы қашан БҰҰ-ға мүше болып кірді?", v: ["1992 жылы", "1991 жылы", "1993 жылы", "1994 жыл", "1995 жылы"], ans: 0 },
+
+      // Page 41
+      { p: 41, q: "“Өркениеттердің қақтығысы және әлемдік тәртіптің қайта құрылуы” атты кітаптың авторы, қазіргі заманның зерттеушісі:", v: ["С.Хантингтон", "О.Шпенглер", "А. Мальро", "Ф.Фукуяма", "Ю.Хабермас"], ans: 0 },
+      { p: 41, q: "«Адал адам» ұғымының негізгі мазмұны қандай?", v: ["Ар-ұятты, әділдікті және жауапкершілікті басшылыққа алу", "Жеке мүддені қоғам мүддесінен жоғары қою", "Заң талаптарын елемеу", "Кез келген жолмен пайда табу", "Қоғамдық міндеттерден бас тарту"], ans: 0 },
+      { p: 41, q: "Құқықтық мемлекетте қоғамдық қатынастарды реттейтін негізгі құрал қандай?", v: ["Заң", "Дәстүр", "Жеке пікір", "Күш қолдану", "Бейресми келісім"], ans: 0 },
+      { p: 41, q: "Заң үстемдігі қағидаты нені білдіреді?", v: ["Барлық азаматтар мен мемлекеттік органдардың заңға бағынуын", "Заңның тек мемлекеттік қызметшілерге қолданылуын", "Лауазымды тұлғалардың заңнан жоғары тұруын", "Заңды жеке мүддеге қарай өзгерту мүмкіндігін", "Азаматтардың заң талаптарын өз еркімен орындауын"], ans: 0 },
+      { p: 41, q: "Қазақстан Республикасының Конституциясы бойынша заң мен сот алдында кімдер тең?", v: ["Барлық азаматтар", "Тек мемлекеттік қызметшілер", "Тек кәмелетке толған азаматтар", "Тек сайлауға қатысушылар", "Тек құқық қорғау органдарының қызметкерлері"], ans: 0 },
+      { p: 41, q: "Қоғамдық тәртіп дегеніміз не?", v: ["Қоғам мүшелерінің белгіленген құқықтық және әлеуметтік нормаларды сақтауы", "Азаматтардың саяси өмірге қатыспауы", "Мемлекеттің экономикаға араласпауы", "Жеке пікірдің шектелуі", "Барлық қоғамдық ұйымдардың таратылуы"], ans: 0 },
+
+      // Page 42
+      { p: 42, q: "Адалдық қағидаты мемлекеттік қызметте қалай көрінеді?", v: ["Қызметтік міндетті әділ және жауапкершілікпен орындау арқылы", "Қызметтік өкілеттікті жеке мақсатта пайдалану арқылы", "Азаматтардың өтініштерін елемеу арқылы", "Жалған ақпарат тарату арқылы", "Туыстық байланыстарға артықшылық беру арқылы"], ans: 0 },
+      { p: 42, q: "Сыбайлас жемқорлықтың қоғамға тигізетін негізгі зияны қандай?", v: ["Азаматтардың мемлекетке деген сенімін төмендетеді", "Құқықтық мәдениетті арттырады", "Әлеуметтік әділеттілікті қамтамасыз етеді", "Мемлекеттік басқарудың тиімділігін арттырады", "Заң үстемдігін нығайтады"], ans: 0 },
+      { p: 42, q: "Заңды құрметтеу неден басталады?", v: ["Әр адамның құқықтық нормаларды саналы түрде орындауынан", "Жауапкершіліктен жалтарудан", "Өз құқықтарын ғана талап етуден", "Қоғамдық міндеттерді елемеуден", "Заңды тек жазадан қорыққан кезде орындаудан"], ans: 0 },
+      { p: 42, q: "Құқықтық мәдениет дегеніміз не?", v: ["Адамның құқықты білуі, құрметтеуі және заң талаптарын орындауы", "Саяси оқиғаларға қызығушылық танытпау", "Қоғамдық тәртіпті бұзу", "Өзгенің құқықтарын елемеу", "Мемлекеттік органдардың қызметін мойындамау"], ans: 0 },
+      { p: 42, q: "Азаматтық жауапкершілік нені білдіреді?", v: ["Өз әрекетінің қоғам мен мемлекет алдындағы салдарын түсінуді", "Қоғамдық мәселелерден тыс қалуды", "Міндеттерді басқа адамдарға жүктеуді", "Заң талаптарын таңдауы бойынша орындауды", "Тек жеке құқықтарын қорғауды"], ans: 0 },
+      { p: 42, q: "«Заң және тәртіп» қағидатының басты мақсаты қандай?", v: ["Қоғамның қауіпсіздігі мен тұрақтылығын қамтамасыз ету", "Азаматтардың құқықтарын шектеу", "Саяси бәсекелестікті жою", "Қоғамдық ұйымдардың қызметін тоқтату", "Мемлекеттік органдардың жауапкершілігін азайту"], ans: 0 },
+      { p: 42, q: "Әділетті қоғамның негізгі белгісі қандай?", v: ["Заңның барлығына бірдей қолданылуы", "Артықшылықтардың лауазымға қарай берілуі", "Заңды таңдап орындау"], ans: 0 },
+
+      // Page 43
+      { p: 43, q: "Азаматтың құқықтары мен міндеттерінің арақатынасы қандай болуы керек?", v: ["Құқықтар мен міндеттер өзара үйлесімді болуы керек", "Тек құқықтар болуы керек", "Тек міндеттер орындалуы керек", "Міндеттерді орындау міндетті емес", "Құқықтар тек мемлекеттік қызметшілерге берілуі керек"], ans: 0 },
+      { p: 43, q: "Қоғамдық орындардағы тәртіпті сақтау кімнің міндеті?", v: ["Әрбір азаматтың", "Тек полиция қызметкерлерінің", "Тек мемлекеттік қызметшілердің", "Тек қоғамдық ұйымдардың", "Тек оқу орны басшылығының"], ans: 0 },
+      { p: 43, q: "Заң бұзушылықтың алдын алудың тиімді жолы қандай?", v: ["Құқықтық білім мен азаматтық жауапкершілікті арттыру", "Заң туралы ақпаратты шектеу", "Құқық бұзушылықтарды жасыру", "Азаматтардың өтініштерін қабылдамау", "Қоғамдық бақылауды әлсірету"], ans: 0 },
+      { p: 43, q: "Қоғамдық бақылаудың негізгі міндеті қандай?", v: ["Мемлекеттік органдар қызметінің ашықтығы мен жауапкершілігін арттыру", "Азаматтардың саяси белсенділігін төмендету", "Мемлекеттік құпияларды жариялау", "Заң талаптарын өзгерту", "Сот органдарының қызметін алмастыру"], ans: 0 },
+      { p: 43, q: "Адал азаматтың саяси мінез-құлқына не тән?", v: ["Заңды сақтау және қоғамдық мүддеге жауапкершілікпен қарау", "Сайлауда дауысын сату", "Жалған ақпарат тарату", "Құқық бұзушылыққа немқұрайды қарау", "Қоғамдық міндеттерден жалтару"], ans: 0 },
+      { p: 43, q: "Азаматтардың мемлекетке деген сенімін не арттырады?", v: ["Әділдік, ашықтық және заңның үстемдігі", "Ақпараттың жабық болуы", "Лауазымды тұлғалардың жауапсыздығы", "Сыбайлас жемқорлықтың таралуы", "Азаматтардың құқықтарын шектеу"], ans: 0 },
+
+      // Page 44
+      { p: 44, q: "Тәртіп пен еркіндіктің дұрыс арақатынасы қандай?", v: ["Еркіндік заң мен өзгенің құқықтарын құрметтеуге негізделуі керек", "Еркіндік ешқандай жауапкершілікті талап етпейді", "Тәртіп адам құқықтарын толық шектеуі керек", "Заң тек қоғамдық тәртіп бұзылғанда қолданылады", "Азамат өз әрекеті үшін жауап бермеуі керек"], ans: 0 },
+      { p: 44, q: "«Адал адам, заң және тәртіп» қағидаттарын жүзеге асырудың нәтижесі қандай?", v: ["Әділетті, қауіпсіз және жауапты қоғам қалыптасады", "Қоғамдық сенім төмендейді", "Құқықтық нигилизм күшейеді", "Азаматтардың жауапкершілігі азаяды", "Заң бұзушылықтар көбейеді"], ans: 0 }
+    ];
+
+    // Normalize questions with 1-based global IDs
+    const ALL_QUESTIONS = QUESTIONS_DATA.map((item, idx) => ({
+      id: idx + 1,
+      page: item.p,
+      question: item.q,
+      variants: item.v,
+      defaultAnswerIndex: item.ans
+    }));
+
+    const BLOCK_SIZE = 50;
+
+    // Build 50-question blocks (e.g., 1-50, 51-100, ..., plus final partial block and "All")
+    function buildBlocks() {
+      const blocks = [];
+      const total = ALL_QUESTIONS.length;
+      let blockNum = 1;
+      for (let start = 0; start < total; start += BLOCK_SIZE) {
+        const end = Math.min(start + BLOCK_SIZE, total);
+        blocks.push({
+          key: `block_${blockNum}`,
+          label: `${start + 1}–${end}`,
+          title: `${blockNum}-блок (${start + 1}–${end})`,
+          startIdx: start,
+          endIdx: end,
+          count: end - start
+        });
+        blockNum++;
+      }
+      blocks.push({
+        key: 'all',
+        label: `Барлығы (${total})`,
+        title: `Барлық сұрақтар (1–${total})`,
+        startIdx: 0,
+        endIdx: total,
+        count: total
+      });
+      return blocks;
+    }
+
+    const BLOCKS = buildBlocks();
+    const STORAGE_KEY = 'sayasattanu_quiz_platform_v1';
+
+    // Default persisted state
+    const defaultState = {
+      selectedBlockKey: BLOCKS[0].key,
+      currentIndexInView: 0,
+      mode: 'practice', // 'practice' | 'exam'
+      filter: 'all', // 'all' | 'unanswered' | 'bookmarked' | 'incorrect'
+      searchQuery: '',
+      shuffleOptions: false,
+      soundEnabled: true,
+      darkMode: true,
+      editKeyMode: false,
+      answers: {}, // { [questionId]: selectedOriginalVariantIndex }
+      customKeys: {}, // { [questionId]: correctOriginalVariantIndex }
+      bookmarks: [], // [questionId, ...]
+      shuffledOrders: {}, // { [questionId]: [origIdx, ...] }
+      examSecondsLeft: 60 * 60
+    };
+
+    let state = loadState();
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(defaultState), ...parsed };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save progress to localStorage:', e);
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colorMap = {
+        info: 'bg-slate-900 text-white dark:bg-slate-800 border border-slate-700',
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-600 text-white',
+        error: 'bg-rose-600 text-white'
+      };
+      el.className = `${colorMap[type] || colorMap.info} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold pointer-events-auto transition-all duration-300`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 250);
+      }, 2600);
+    }
+
+    // Subtle Web Audio feedback (no external audio files)
+    function playTone(kind = 'click') {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (kind === 'correct') {
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.22);
+        } else if (kind === 'wrong') {
+          osc.frequency.setValueAtTime(240, ctx.currentTime);
+          osc.frequency.setValueAtTime(175, ctx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.22);
+        } else {
+          osc.frequency.setValueAtTime(440, ctx.currentTime);
+          gain.gain.setValueAtTime(0.04, ctx.currentTime);
+          osc.stop(ctx.currentTime + 0.06);
+        }
+        osc.start();
+      } catch (e) {
+        // Audio blocked before user interaction
+      }
+    }
+
+    function getCorrectAnswerIndex(qObj) {
+      if (Object.prototype.hasOwnProperty.call(state.customKeys, qObj.id)) {
+        return state.customKeys[qObj.id];
+      }
+      return qObj.defaultAnswerIndex;
+    }
+
+    function getDisplayOrder(qObj) {
+      const base = qObj.variants.map((_, idx) => idx);
+      if (!state.shuffleOptions) return base;
+      if (Array.isArray(state.shuffledOrders[qObj.id]) && state.shuffledOrders[qObj.id].length === base.length) {
+        return state.shuffledOrders[qObj.id];
+      }
+      // Fisher-Yates shuffle
+      const arr = [...base];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.shuffledOrders[qObj.id] = arr;
+      saveState();
+      return arr;
+    }
+
+    function getActiveBlock() {
+      return BLOCKS.find(b => b.key === state.selectedBlockKey) || BLOCKS[0];
+    }
+
+    function getFilteredQuestions() {
+      const block = getActiveBlock();
+      let list = ALL_QUESTIONS.slice(block.startIdx, block.endIdx);
+
+      if (state.filter === 'unanswered') {
+        list = list.filter(q => !Object.prototype.hasOwnProperty.call(state.answers, q.id));
+      } else if (state.filter === 'bookmarked') {
+        list = list.filter(q => state.bookmarks.includes(q.id));
+      } else if (state.filter === 'incorrect') {
+        list = list.filter(q => {
+          if (!Object.prototype.hasOwnProperty.call(state.answers, q.id)) return false;
+          return state.answers[q.id] !== getCorrectAnswerIndex(q);
+        });
+      }
+
+      const query = state.searchQuery.trim().toLowerCase();
+      if (query) {
+        list = list.filter(q =>
+          q.question.toLowerCase().includes(query) ||
+          q.variants.some(v => v.toLowerCase().includes(query)) ||
+          String(q.id) === query
+        );
+      }
+
+      return list;
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-btn');
+      if (state.darkMode) {
+        root.classList.add('dark');
+        btn.textContent = '☀️';
+      } else {
+        root.classList.remove('dark');
+        btn.textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+      playTone('click');
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+      saveState();
+      showToast(state.soundEnabled ? 'Дыбыс қосылды' : 'Дыбыс өшірілді', 'info');
+    }
+
+    function toggleShuffleOptions() {
+      state.shuffleOptions = !state.shuffleOptions;
+      if (state.shuffleOptions) {
+        state.shuffledOrders = {};
+      }
+      saveState();
+      updateShuffleButtonUI();
+      renderQuestionCard();
+      playTone('click');
+      showToast(state.shuffleOptions ? 'Нұсқалар араластырылды' : 'Нұсқалар бастапқы ретіне келтірілді', 'info');
+    }
+
+    function updateShuffleButtonUI() {
+      const btn = document.getElementById('shuffle-btn');
+      if (state.shuffleOptions) {
+        btn.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-950/50', 'text-indigo-700', 'dark:text-indigo-300');
+      } else {
+        btn.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-950/50', 'text-indigo-700', 'dark:text-indigo-300');
+      }
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      saveState();
+      updateModeUI();
+      setupTimerForMode();
+      renderQuestionCard();
+      renderNavigator();
+      playTone('click');
+      showToast(newMode === 'exam' ? 'Емтихан режимі қосылды' : 'Жаттығу режимі қосылды', 'info');
+    }
+
+    function updateModeUI() {
+      const pBtn = document.getElementById('mode-practice-btn');
+      const eBtn = document.getElementById('mode-exam-btn');
+      const finishBtn = document.getElementById('finish-exam-btn');
+
+      if (state.mode === 'practice') {
+        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all';
+        eBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+        finishBtn.classList.add('hidden');
+      } else {
+        eBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-teal-600 text-white shadow-sm transition-all';
+        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all';
+        finishBtn.classList.remove('hidden');
+      }
+    }
+
+    function setupTimerForMode() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      renderTimerDisplay();
+      if (state.mode === 'exam') {
+        if (!state.examSecondsLeft || state.examSecondsLeft <= 0) {
+          state.examSecondsLeft = 60 * 60;
+        }
+        timerInterval = setInterval(() => {
+          state.examSecondsLeft--;
+          if (state.examSecondsLeft <= 0) {
+            state.examSecondsLeft = 0;
+            clearInterval(timerInterval);
+            renderTimerDisplay();
+            saveState();
+            showToast('Уақыт аяқталды! Қорытынды ашылды.', 'warning');
+            openResultsModal();
+            return;
+          }
+          renderTimerDisplay();
+          if (state.examSecondsLeft % 15 === 0) saveState();
+        }, 1000);
+      }
+    }
+
+    function renderTimerDisplay() {
+      const el = document.getElementById('timer-display');
+      const mins = Math.floor(state.examSecondsLeft / 60);
+      const secs = state.examSecondsLeft % 60;
+      el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (state.mode === 'exam' && state.examSecondsLeft <= 300) {
+        el.classList.add('text-rose-500');
+      } else {
+        el.classList.remove('text-rose-500');
+      }
+    }
+
+    function selectBlock(key) {
+      state.selectedBlockKey = key;
+      state.currentIndexInView = 0;
+      if (state.mode === 'exam') {
+        const blk = getActiveBlock();
+        state.examSecondsLeft = Math.max(15 * 60, blk.count * 72);
+      }
+      saveState();
+      renderBlockSelector();
+      renderQuestionCard();
+      renderNavigator();
+      playTone('click');
+    }
+
+    function setFilter(filterName) {
+      state.filter = filterName;
+      state.currentIndexInView = 0;
+      saveState();
+      updateFilterUI();
+      renderQuestionCard();
+      renderNavigator();
+      playTone('click');
+    }
+
+    function updateFilterUI() {
+      const filters = ['all', 'unanswered', 'bookmarked', 'incorrect'];
+      filters.forEach(f => {
+        const el = document.getElementById(`filter-${f}`);
+        if (state.filter === f) {
+          el.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow-sm transition';
+        } else {
+          el.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        }
+      });
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      state.currentIndexInView = 0;
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !val.trim());
+      saveState();
+      renderQuestionCard();
+      renderNavigator();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      handleSearchInput('');
+    }
+
+    function jumpToQuestion() {
+      const input = document.getElementById('jump-input');
+      const targetId = parseInt(input.value, 10);
+      if (!targetId || targetId < 1 || targetId > ALL_QUESTIONS.length) {
+        showToast(`1-ден ${ALL_QUESTIONS.length}-ге дейінгі сұрақ нөмірін енгізіңіз`, 'warning');
+        return;
+      }
+
+      // If target question is outside current block, switch to its 50-question block
+      const block = getActiveBlock();
+      if (targetId < block.startIdx + 1 || targetId > block.endIdx) {
+        const matchingBlock = BLOCKS.find(b => b.key !== 'all' && targetId >= b.startIdx + 1 && targetId <= b.endIdx);
+        if (matchingBlock) {
+          state.selectedBlockKey = matchingBlock.key;
+          state.filter = 'all';
+          state.searchQuery = '';
+          document.getElementById('search-input').value = '';
+          document.getElementById('clear-search-btn').classList.add('hidden');
+          updateFilterUI();
+        }
+      }
+
+      const list = getFilteredQuestions();
+      const idx = list.findIndex(q => q.id === targetId);
+      if (idx !== -1) {
+        state.currentIndexInView = idx;
+        saveState();
+        renderBlockSelector();
+        renderQuestionCard();
+        renderNavigator();
+        playTone('click');
+      } else {
+        // Reset filter if hidden by current filter
+        state.filter = 'all';
+        updateFilterUI();
+        const refreshed = getFilteredQuestions();
+        const rIdx = refreshed.findIndex(q => q.id === targetId);
+        state.currentIndexInView = rIdx !== -1 ? rIdx : 0;
+        saveState();
+        renderBlockSelector();
+        renderQuestionCard();
+        renderNavigator();
+      }
+    }
+
+    function toggleKeyEditor() {
+      state.editKeyMode = !state.editKeyMode;
+      document.getElementById('key-editor-banner').classList.toggle('hidden', !state.editKeyMode);
+      saveState();
+      renderQuestionCard();
+      playTone('click');
+    }
+
+    function selectAnswer(questionId, originalVariantIdx) {
+      const qObj = ALL_QUESTIONS.find(q => q.id === questionId);
+      if (!qObj) return;
+
+      if (state.editKeyMode) {
+        state.customKeys[questionId] = originalVariantIdx;
+        saveState();
+        renderQuestionCard();
+        renderNavigator();
+        updateStats();
+        playTone('correct');
+        showToast(`№${questionId} сұрақтың кілті жаңартылды`, 'success');
+        return;
+      }
+
+      state.answers[questionId] = originalVariantIdx;
+      saveState();
+
+      const correctIdx = getCorrectAnswerIndex(qObj);
+      if (state.mode === 'practice') {
+        playTone(originalVariantIdx === correctIdx ? 'correct' : 'wrong');
+      } else {
+        playTone('click');
+      }
+
+      renderQuestionCard();
+      renderNavigator();
+      renderBlockSelector();
+      updateStats();
+    }
+
+    function toggleBookmark(questionId) {
+      const idx = state.bookmarks.indexOf(questionId);
+      if (idx === -1) {
+        state.bookmarks.push(questionId);
+        showToast(`№${questionId} сұрақ таңдаулыларға қосылды ★`, 'success');
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast(`№${questionId} сұрақ таңдаулылардан алынды`, 'info');
+      }
+      saveState();
+      renderQuestionCard();
+      renderNavigator();
+      updateStats();
+      playTone('click');
+    }
+
+    function prevQuestion() {
+      if (state.currentIndexInView > 0) {
+        state.currentIndexInView--;
+        saveState();
+        renderQuestionCard();
+        renderNavigator();
+        playTone('click');
+      }
+    }
+
+    function nextQuestion() {
+      const list = getFilteredQuestions();
+      if (state.currentIndexInView < list.length - 1) {
+        state.currentIndexInView++;
+        saveState();
+        renderQuestionCard();
+        renderNavigator();
+        playTone('click');
+      }
+    }
+
+    function renderBlockSelector() {
+      const grid = document.getElementById('block-selector-grid');
+      const fullBlocksCount = BLOCKS.filter(b => b.key !== 'all').length;
+      document.getElementById('block-breakdown-badge').textContent =
+        `${ALL_QUESTIONS.length} сұрақ • ${fullBlocksCount} блок`;
+
+      grid.innerHTML = BLOCKS.map(blk => {
+        const isActive = state.selectedBlockKey === blk.key;
+        const slice = ALL_QUESTIONS.slice(blk.startIdx, blk.endIdx);
+        const answeredInBlock = slice.filter(q => Object.prototype.hasOwnProperty.call(state.answers, q.id)).length;
+        const pct = blk.count > 0 ? Math.round((answeredInBlock / blk.count) * 100) : 0;
+
+        return `
+          <button
+            onclick="selectBlock('${blk.key}')"
+            class="text-left p-3 rounded-xl border transition-all ${
+              isActive
+                ? 'border-indigo-500 bg-indigo-50/90 dark:bg-indigo-950/60 ring-2 ring-indigo-500/40 shadow-sm'
+                : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-indigo-300 dark:hover:border-indigo-700'
+            }"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs sm:text-sm font-bold ${isActive ? 'text-indigo-700 dark:text-indigo-300' : ''}">${blk.label}</span>
+              <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300">${blk.count} сұр.</span>
+            </div>
+            <div class="mt-2 w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+              <div class="h-full rounded-full ${isActive ? 'bg-indigo-600' : 'bg-teal-500'}" style="width: ${pct}%"></div>
+            </div>
+            <div class="mt-1 flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>${answeredInBlock}/${blk.count}</span>
+              <span>${pct}%</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuestionCard() {
+      const card = document.getElementById('question-card');
+      const list = getFilteredQuestions();
+
+      if (list.length === 0) {
+        document.getElementById('current-pos-label').textContent = '0 / 0';
+        document.getElementById('page-origin-tag').textContent = '';
+        document.getElementById('prev-btn').disabled = true;
+        document.getElementById('next-btn').disabled = true;
+
+        card.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="text-4xl">🔍</div>
+            <h3 class="text-lg font-bold">Сәйкес сұрақтар табылмады</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+              Ағымдағы фильтр немесе іздеу сөзі бойынша сұрақтар жоқ. Фильтрді «Барлығы» күйіне ауыстырып көріңіз.
+            </p>
+            <button onclick="setFilter('all'); clearSearch();" class="mt-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">
+              Фильтрді тазарту
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.currentIndexInView >= list.length) {
+        state.currentIndexInView = list.length - 1;
+      }
+
+      const qObj = list[state.currentIndexInView];
+      const isBookmarked = state.bookmarks.includes(qObj.id);
+      const userAnswer = Object.prototype.hasOwnProperty.call(state.answers, qObj.id) ? state.answers[qObj.id] : null;
+      const correctIdx = getCorrectAnswerIndex(qObj);
+      const displayOrder = getDisplayOrder(qObj);
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      document.getElementById('current-pos-label').textContent = `${state.currentIndexInView + 1} / ${list.length}`;
+      document.getElementById('page-origin-tag').textContent = `Құжат беті: №${qObj.page} • Сұрақ #${qObj.id}`;
+      document.getElementById('prev-btn').disabled = state.currentIndexInView === 0;
+      document.getElementById('next-btn').disabled = state.currentIndexInView === list.length - 1;
+
+      const variantsHtml = displayOrder.map((origIdx, dispIdx) => {
+        const variantText = qObj.variants[origIdx];
+        const letter = letters[dispIdx] || String(dispIdx + 1);
+        const isSelected = userAnswer === origIdx;
+        const isCorrectOption = origIdx === correctIdx;
+
+        let optionClasses = 'border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/50 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30';
+        let badgeClasses = 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200';
+        let statusTag = '';
+
+        if (state.editKeyMode) {
+          if (isCorrectOption) {
+            optionClasses = 'border-amber-500 bg-amber-50 dark:bg-amber-950/50 ring-2 ring-amber-400/40';
+            badgeClasses = 'bg-amber-500 text-white border-amber-500';
+            statusTag = '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-200 dark:bg-amber-800 text-amber-900 dark:text-amber-100">🔑 Кілт</span>';
+          }
+        } else if (state.mode === 'practice' && userAnswer !== null) {
+          if (isCorrectOption) {
+            optionClasses = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/45 ring-2 ring-emerald-500/25';
+            badgeClasses = 'bg-emerald-600 text-white border-emerald-600';
+            statusTag = '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/70 text-emerald-700 dark:text-emerald-300">✓ Дұрыс</span>';
+          } else if (isSelected && !isCorrectOption) {
+            optionClasses = 'border-rose-500 bg-rose-50 dark:bg-rose-950/45 ring-2 ring-rose-500/25';
+            badgeClasses = 'bg-rose-600 text-white border-rose-600';
+            statusTag = '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/70 text-rose-700 dark:text-rose-300">✕ Қате</span>';
+          }
+        } else if (isSelected) {
+          optionClasses = 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 ring-2 ring-indigo-500/30';
+          badgeClasses = 'bg-indigo-600 text-white border-indigo-600';
+          statusTag = '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300">Таңдалды</span>';
+        }
+
+        return `
+          <button
+            onclick="selectAnswer(${qObj.id}, ${origIdx})"
+            class="w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start justify-between gap-3 group ${optionClasses}"
+          >
+            <div class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 transition ${badgeClasses}">
+                ${letter}
+              </span>
+              <span class="text-sm sm:text-[15px] leading-relaxed font-medium text-slate-800 dark:text-slate-100">
+                ${escapeHtml(variantText)}
+              </span>
+            </div>
+            <div class="shrink-0">${statusTag}</div>
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (state.mode === 'practice' && userAnswer !== null && !state.editKeyMode) {
+        const isRight = userAnswer === correctIdx;
+        feedbackHtml = `
+          <div class="mt-4 p-3.5 rounded-xl border ${
+            isRight
+              ? 'border-emerald-300/80 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200'
+              : 'border-rose-300/80 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200'
+          } text-xs sm:text-sm flex items-start justify-between gap-3">
+            <div>
+              <span class="font-bold">${isRight ? 'Тамаша! Дұрыс жауап.' : 'Назар аударыңыз!'}</span>
+              ${!isRight ? `Белгіленген кілт бойынша дұрыс нұсқа: <span class="font-semibold">${escapeHtml(qObj.variants[correctIdx])}</span>` : ''}
+            </div>
+            <button onclick="toggleKeyEditor()" class="underline text-xs font-semibold shrink-0">Кілтті өзгерту</button>
+          </div>
+        `;
+      }
+
+      card.classList.remove('animate-card');
+      void card.offsetWidth;
+      card.classList.add('animate-card');
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-600 text-white">
+              Сұрақ №${qObj.id}
+            </span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              ${qObj.variants.length} нұсқа
+            </span>
+            ${Object.prototype.hasOwnProperty.call(state.customKeys, qObj.id)
+              ? '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200">🔑 Жеке кілт</span>'
+              : ''}
+          </div>
+
+          <button
+            onclick="toggleBookmark(${qObj.id})"
+            title="Таңдаулыларға қосу/алу (B)"
+            class="px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1 ${
+              isBookmarked
+                ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-300'
+                : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }"
+          >
+            <span>${isBookmarked ? '★' : '☆'}</span>
+            <span class="hidden sm:inline">${isBookmarked ? 'Таңдаулы' : 'Сақтау'}</span>
+          </button>
+        </div>
+
+        <h2 class="text-base sm:text-xl font-bold leading-snug text-slate-900 dark:text-white mb-5">
+          ${escapeHtml(qObj.question)}
+        </h2>
+
+        <div class="space-y-2.5">
+          ${variantsHtml}
+        </div>
+
+        ${feedbackHtml}
+      `;
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('navigator-grid');
+      const list = getFilteredQuestions();
+      const activeQ = list[state.currentIndexInView];
+      document.getElementById('navigator-count-badge').textContent = `${list.length} сұрақ`;
+
+      grid.innerHTML = list.map((qObj, idx) => {
+        const isCurrent = activeQ && activeQ.id === qObj.id;
+        const isAnswered = Object.prototype.hasOwnProperty.call(state.answers, qObj.id);
+        const isBookmarked = state.bookmarks.includes(qObj.id);
+        const isCorrect = isAnswered && state.answers[qObj.id] === getCorrectAnswerIndex(qObj);
+
+        let cls = 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 hover:border-indigo-400';
+        if (isCurrent) {
+          cls = 'border-indigo-600 bg-indigo-600 text-white font-extrabold ring-2 ring-indigo-400/50';
+        } else if (isAnswered) {
+          if (state.mode === 'practice') {
+            cls = isCorrect
+              ? 'border-emerald-500/70 bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 font-bold'
+              : 'border-rose-500/70 bg-rose-500/20 text-rose-800 dark:text-rose-200 font-bold';
+          } else {
+            cls = 'border-sky-500/70 bg-sky-500/20 text-sky-800 dark:text-sky-200 font-bold';
+          }
+        }
+
+        if (isBookmarked && !isCurrent) {
+          cls += ' ring-1 ring-amber-400';
+        }
+
+        return `
+          <button
+            onclick="goToFilteredIndex(${idx})"
+            title="Сұрақ №${qObj.id}${isBookmarked ? ' (Таңдаулы)' : ''}"
+            class="relative h-9 rounded-lg border text-xs transition flex items-center justify-center ${cls}"
+          >
+            ${qObj.id}
+            ${isBookmarked ? '<span class="absolute -top-1 -right-0.5 text-[9px] text-amber-400">★</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function goToFilteredIndex(idx) {
+      state.currentIndexInView = idx;
+      saveState();
+      renderQuestionCard();
+      renderNavigator();
+      playTone('click');
+    }
+
+    function updateStats() {
+      const total = ALL_QUESTIONS.length;
+      const answeredCount = Object.keys(state.answers).length;
+      let correctCount = 0;
+
+      ALL_QUESTIONS.forEach(q => {
+        if (Object.prototype.hasOwnProperty.call(state.answers, q.id)) {
+          if (state.answers[q.id] === getCorrectAnswerIndex(q)) {
+            correctCount++;
+          }
+        }
+      });
+
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-answered').textContent = answeredCount;
+      document.getElementById('stat-bookmarks').textContent = state.bookmarks.length;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('overall-progress-text').textContent = `${answeredCount} / ${total} (${pct}%)`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+    }
+
+    function openResultsModal() {
+      const modal = document.getElementById('results-modal');
+      const body = document.getElementById('results-modal-body');
+      const blk = getActiveBlock();
+      const scopeQuestions = ALL_QUESTIONS.slice(blk.startIdx, blk.endIdx);
+
+      let answered = 0;
+      let correct = 0;
+      let incorrect = 0;
+
+      scopeQuestions.forEach(q => {
+        if (Object.prototype.hasOwnProperty.call(state.answers, q.id)) {
+          answered++;
+          if (state.answers[q.id] === getCorrectAnswerIndex(q)) {
+            correct++;
+          } else {
+            incorrect++;
+          }
+        }
+      });
+
+      const unanswered = scopeQuestions.length - answered;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const totalScorePct = scopeQuestions.length > 0 ? Math.round((correct / scopeQuestions.length) * 100) : 0;
+
+      document.getElementById('modal-scope-label').textContent = `${blk.title} • ${state.mode === 'exam' ? 'Емтихан режимі' : 'Жаттығу режимі'}`;
+
+      // Per-block breakdown table
+      const blockRowsHtml = BLOCKS.filter(b => b.key !== 'all').map(b => {
+        const bSlice = ALL_QUESTIONS.slice(b.startIdx, b.endIdx);
+        const bAns = bSlice.filter(q => Object.prototype.hasOwnProperty.call(state.answers, q.id)).length;
+        const bCorr = bSlice.filter(q => Object.prototype.hasOwnProperty.call(state.answers, q.id) && state.answers[q.id] === getCorrectAnswerIndex(q)).length;
+        return `
+          <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <span class="font-semibold text-xs sm:text-sm">${b.title}</span>
+            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+              Жауап: ${bAns}/${b.count} • Дұрыс: ${bCorr}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Балл (% жалпы)</div>
+            <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">${totalScorePct}%</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Дұрыс</div>
+            <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${correct}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-800/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Қате</div>
+            <div class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">${incorrect}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Белгіленбеген</div>
+            <div class="text-2xl font-extrabold text-slate-700 dark:text-slate-200">${unanswered}</div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 text-xs sm:text-sm">
+          Жауап берілген сұрақтар ішіндегі дәлдік: <span class="font-bold text-teal-600 dark:text-teal-400">${accuracy}%</span> (${correct} / ${answered}).
+          Кез келген сұрақтың кілтін өзгерткіңіз келсе, «🔑 Жауап кілтін белгілеу» батырмасын басыңыз.
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">50 сұрақтық блоктар бойынша үлгерім</h3>
+          <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
+            ${blockRowsHtml}
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResultsModal() {
+      const modal = document.getElementById('results-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function reviewIncorrectInCurrentScope() {
+      closeResultsModal();
+      setFilter('incorrect');
+    }
+
+    function confirmResetProgress() {
+      state.answers = {};
+      state.customKeys = {};
+      state.bookmarks = [];
+      state.shuffledOrders = {};
+      state.currentIndexInView = 0;
+      state.examSecondsLeft = 60 * 60;
+      saveState();
+      updateStats();
+      renderBlockSelector();
+      renderQuestionCard();
+      renderNavigator();
+      playTone('click');
+      showToast('Барлық прогресс пен белгілер тазартылды', 'info');
+    }
+
+    function exportReport(format) {
+      const timestamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+      const answeredIds = Object.keys(state.answers).map(Number);
+      let correctCount = 0;
+      answeredIds.forEach(id => {
+        const qObj = ALL_QUESTIONS.find(item => item.id === id);
+        if (qObj && state.answers[id] === getCorrectAnswerIndex(qObj)) correctCount++;
+      });
+
+      if (format === 'json') {
+        const payload = {
+          course: "Саясаттану (Жусупова Р.К. 2026-2027)",
+          exportedAt: new Date().toISOString(),
+          totalQuestions: ALL_QUESTIONS.length,
+          answeredCount: answeredIds.length,
+          correctCount,
+          bookmarks: state.bookmarks,
+          answers: state.answers,
+          customKeys: state.customKeys
+        };
+        downloadBlob(JSON.stringify(payload, null, 2), `sayasattanu-test-${timestamp}.json`, 'application/json;charset=utf-8');
+        showToast('JSON есеп жүктелді', 'success');
+      } else {
+        const lines = [
+          'САЯСАТТАНУ — ТЕСТ НӘТИЖЕСІ',
+          'Пән / Құжат: Саясаттану Жусупова Р.К. 2026-2027 (44 бет)',
+          `Күні: ${new Date().toLocaleString('kk-KZ')}`,
+          `Барлық сұрақ саны: ${ALL_QUESTIONS.length}`,
+          `Жауап берілгені: ${answeredIds.length}`,
+          `Дұрыс жауап саны: ${correctCount}`,
+          `Таңдаулы сұрақтар саны: ${state.bookmarks.length}`,
+          '--------------------------------------------',
+          ''
+        ];
+
+        ALL_QUESTIONS.forEach(q => {
+          if (Object.prototype.hasOwnProperty.call(state.answers, q.id)) {
+            const chosenIdx = state.answers[q.id];
+            const rightIdx = getCorrectAnswerIndex(q);
+            const mark = chosenIdx === rightIdx ? '[ДҰРЫС]' : '[ҚАТЕ]';
+            lines.push(`№${q.id} (бет ${q.page}) ${mark}: ${q.question}`);
+            lines.push(`   Таңдалған: ${q.variants[chosenIdx] ?? '-'}`);
+            if (chosenIdx !== rightIdx) {
+              lines.push(`   Кілт бойынша: ${q.variants[rightIdx] ?? '-'}`);
+            }
+            lines.push('');
+          }
+        });
+
+        downloadBlob(lines.join('\n'), `sayasattanu-esep-${timestamp}.txt`, 'text/plain;charset=utf-8');
+        showToast('TXT есеп жүктелді', 'success');
+      }
+    }
+
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      const list = getFilteredQuestions();
+      const currentQ = list[state.currentIndexInView];
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevQuestion();
+      } else if (e.key.toLowerCase() === 'b' && currentQ) {
+        e.preventDefault();
+        toggleBookmark(currentQ.id);
+      } else if (['1', '2', '3', '4', '5', '6'].includes(e.key) && currentQ) {
+        const dispIdx = parseInt(e.key, 10) - 1;
+        const order = getDisplayOrder(currentQ);
+        if (dispIdx >= 0 && dispIdx < order.length) {
+          e.preventDefault();
+          selectAnswer(currentQ.id, order[dispIdx]);
+        }
+      } else if (e.key === 'Escape') {
+        closeResultsModal();
+      }
+    });
+
+    // Initialize application on load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      updateModeUI();
+      updateShuffleButtonUI();
+      updateFilterUI();
+      document.getElementById('sound-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('key-editor-banner').classList.toggle('hidden', !state.editKeyMode);
+      document.getElementById('jump-input').max = ALL_QUESTIONS.length;
+
+      updateStats();
+      renderBlockSelector();
+      renderQuestionCard();
+      renderNavigator();
+      setupTimerForMode();
+    });
+  </script>
+</body>
+</html>
+```
